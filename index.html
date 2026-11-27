@@ -175,6 +175,16 @@ footer{margin-top:24px;padding-top:18px;border-top:1px solid var(--ln);display:f
 .hero{min-height:0;padding-top:20px;justify-content:flex-start}.ticker{display:none}.scroll-hint{display:none}.pk{min-height:240px}.spec div{grid-template-columns:100px 1fr 40px}}
 @media (max-width:520px){.packs{grid-template-columns:1fr}.b-side{grid-template-columns:1fr}.stat b{font-size:28px}.hero .row .btn{flex:1 1 100%}}
 @media (prefers-reduced-motion:reduce){.grain,.ticker div,.logo i,.btn.w:after,.stagew img{animation:none!important}}
+/* Hauptaktionen reagieren ausschließlich auf Klick, ohne Hover- oder Magnetbewegung. */
+.btn.cta-static{transition:transform .15s var(--ease);translate:none}
+.btn.w.cta-static:hover{transform:none;box-shadow:0 14px 40px rgba(255,255,255,.14),inset 0 1px 0 #fff}
+.btn.g.cta-static:hover{transform:none;background:rgba(22,23,26,.82)}
+.btn.cta-static:after{display:none}
+.btn.cta-static:hover:active,.btn.cta-static:active{transform:scale(.96)}
+/* Kursiver Überhang bleibt innerhalb der Farbfläche vollständig sichtbar. */
+.logo{padding-right:.12em;flex-shrink:0;overflow:visible}
+.big span{flex-shrink:0;padding:.12em .12em .10em 0;margin:-.12em -.12em -.10em 0;overflow:visible}
+.status.offline i{background:var(--g3);box-shadow:none}
 </style></head><body>
 <div id="intro"><svg viewBox="0 0 520 170"><text x="50%" y="140" text-anchor="middle">AREX</text></svg><div class="bar"><i></i></div></div>
 <canvas id="fx"></canvas><div class="grain"></div><div class="glow" id="glow"></div><div class="cur" id="cur" aria-hidden="true"><div class="cp c1"></div><div class="cp c2"></div><div class="cp c3"><span class="lb" id="curl"></span></div></div>
@@ -189,10 +199,10 @@ footer{margin-top:24px;padding-top:18px;border-top:1px solid var(--ln);display:f
   <button data-s="faq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span data-t="n6">FAQ</span></button>
  </nav><div class="prog"><i id="prog"></i></div></aside>
 
-<header class="top"><a class="logo" href="#start"><i></i>AREX</a><div class="sp"></div>
- <div class="status"><i></i><span data-t="online">Server online</span> · <b id="onl">1.284</b> <span data-t="players">Spieler</span></div>
+<header class="top"><span class="logo"><i></i>AREX</span><div class="sp"></div>
+ <div class="status"><i></i><span id="serverLabel">Verbinde …</span> · <b id="onl">—</b> <span data-t="players">Spieler</span></div>
  <div class="lang" role="group" aria-label="Sprache"><button data-l="de" class="on">DE</button><button data-l="en">EN</button></div>
- <a class="btn g sm" href="https://discord.gg/fwahJWQkXR" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.5 1a15.4 15.4 0 0 0-6 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3A17 17 0 0 0 1.5 17a16.7 16.7 0 0 0 5.1 2.6l1.1-1.7c-.6-.2-1.2-.5-1.8-.9l.4-.3a11.9 11.9 0 0 0 11.4 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.7a16.7 16.7 0 0 0 5.1-2.6 17 17 0 0 0-2.9-11.7zM8.5 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg><span data-t="discord">Discord beitreten</span></a>
+ <a class="btn g sm cta-static" href="https://discord.gg/fwahJWQkXR" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.5 1a15.4 15.4 0 0 0-6 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3A17 17 0 0 0 1.5 17a16.7 16.7 0 0 0 5.1 2.6l1.1-1.7c-.6-.2-1.2-.5-1.8-.9l.4-.3a11.9 11.9 0 0 0 11.4 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.7a16.7 16.7 0 0 0 5.1-2.6 17 17 0 0 0-2.9-11.7zM8.5 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg><span data-t="discord">Discord beitreten</span></a>
 </header>
 
 <main class="scenes" id="scenes">
@@ -201,9 +211,9 @@ footer{margin-top:24px;padding-top:18px;border-top:1px solid var(--ln);display:f
   <span class="kick rv" data-t="k0">Ego-Shooter · Jetzt online</span>
   <div class="big" aria-label="AREX"><span style="--i:0">A</span><span style="--i:1">R</span><span style="--i:2">E</span><span style="--i:3">X</span></div>
   <p class="lead rv" style="--d:3" data-t="h0">Zehn Spieler. Eine Karte. Keine zweite Chance. Präzises Gunplay, schnelle Respawns und ein Sieger – im Free for All und in der Arena.</p>
-  <div class="row rv" style="--d:4"><button class="btn w mag" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-t="dl">Launcher herunterladen</span></button>
-   <a class="btn g mag" href="https://discord.gg/fwahJWQkXR" target="_blank" rel="noopener"><span data-t="discord">Discord beitreten</span></a></div>
-  <div class="stats rv" style="--d:5"><div class="stat"><small data-t="st0">Spieler online</small><b id="s0">1.284</b></div><div class="stat"><small data-t="st1">Server</small><b data-t="st1v">Online</b></div><div class="stat"><small data-t="st2">Launcher</small><b>v1.00</b></div><div class="stat"><small data-t="st3">Modi</small><b>FFA · Arena</b></div></div>
+  <div class="row rv" style="--d:4"><button class="btn w cta-static" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-t="dl">Launcher herunterladen</span></button>
+   <a class="btn g cta-static" href="https://discord.gg/fwahJWQkXR" target="_blank" rel="noopener"><span data-t="discord">Discord beitreten</span></a></div>
+  <div class="stats rv" style="--d:5"><div class="stat"><small data-t="st0">Spieler online</small><b id="s0">—</b></div><div class="stat"><small data-t="st1">Server</small><b id="serverState">—</b></div><div class="stat"><small data-t="st2">Launcher</small><b>v1.01</b></div><div class="stat"><small data-t="st3">Modi</small><b>FFA · Arena</b></div></div>
  </div><div class="scroll-hint"><i></i><span data-t="scroll">Scrollen</span></div></div>
   <div class="ticker"><div id="tick"></div></div></section>
 
@@ -219,10 +229,10 @@ footer{margin-top:24px;padding-top:18px;border-top:1px solid var(--ln);display:f
  <section class="scene" id="s-live"><div class="bg" style="background:radial-gradient(1200px 700px at 70% 20%,#1d1e22,#050506)"></div><div class="in">
   <span class="kick rv" data-t="k3">Live-Tracker</span><h2 class="rv" style="--d:1" data-t="l0">Was gerade läuft</h2>
   <div class="bento">
-   <div class="card b-chart rv" style="--d:2"><div class="hd"><h3 data-t="l1">Spieler online</h3><span class="live"><i></i>LIVE</span></div><div class="fig"><canvas id="chart"></canvas></div><p class="note" data-t="demo">Vorschau mit Beispieldaten.</p></div>
-   <div class="b-side rv" style="--d:3"><div class="card mini"><small data-t="l2">Höchstwert heute</small><b id="peak">1.412</b><span data-t="l3">Spieler gleichzeitig</span></div><div class="card mini"><small data-t="l4">Matches heute</small><b id="mt">9.274</b><span data-t="l5">Free for All &amp; Arena</span></div><div class="card mini"><small data-t="l6">Spielersuche</small><b>~12 s</b><span data-t="l7">Durchschnitt Europa</span></div></div>
+   <div class="card b-chart rv" style="--d:2"><div class="hd"><h3 data-t="l1">Spieler online</h3><span class="live"><i></i>LIVE</span></div><div class="fig"><canvas id="chart"></canvas></div><p class="note" id="liveNote">Live-Daten werden geladen.</p></div>
+   <div class="b-side rv" style="--d:3"><div class="card mini"><small data-t="l2">Höchstwert heute</small><b id="peak">—</b><span data-t="l3">Spieler gleichzeitig</span></div><div class="card mini"><small data-t="l4">Matches heute</small><b id="mt">—</b><span data-t="l5">Free for All &amp; Arena</span></div><div class="card mini"><small data-t="l6">Spielersuche</small><b>—</b><span data-t="l7">Durchschnitt Europa</span></div></div>
    <div class="card b-lb rv" style="--d:4"><div class="hd"><h3 data-t="l8">Bestenliste</h3><div class="tabs" id="lbt"><button data-k="k" class="on" data-t="t0">Kills</button><button data-k="w" data-t="t1">Siege</button><button data-k="h" data-t="t2">Hype</button></div></div><table><thead><tr><th>#</th><th data-t="t3">Spieler</th><th data-t="t4">Wert</th></tr></thead><tbody id="lb"></tbody></table></div>
-   <div class="card b-srv rv" style="--d:5"><div class="hd"><h3 data-t="l9">Serverstatus</h3><span class="live"><i></i>99,9 %</span></div><div class="srv"><div><i></i><span data-t="sv0" style="margin:0">Spielserver</span><span data-t="ok">Betriebsbereit</span></div><div><i></i><span data-t="sv1" style="margin:0">Anmeldung (Discord)</span><span data-t="ok">Betriebsbereit</span></div><div><i></i><span data-t="sv2" style="margin:0">Launcher &amp; Updates</span><span data-t="ok">Betriebsbereit</span></div></div><div class="up" id="up"></div><p class="note" data-t="l10">Verfügbarkeit der letzten 90 Tage</p></div>
+   <div class="card b-srv rv" style="--d:5"><div class="hd"><h3 data-t="l9">Serverstatus</h3><span class="live" id="serverReach">—</span></div><div class="srv"><div><i></i><span data-t="sv0" style="margin:0">Spielserver</span><span id="srvGame">—</span></div><div><i></i><span data-t="sv1" style="margin:0">Anmeldung (Discord)</span><span id="srvAuth">—</span></div><div><i></i><span data-t="sv2" style="margin:0">Launcher &amp; Updates</span><span id="srvUpdate">—</span></div></div><div class="up" id="up"></div><p class="note" data-t="l10">Noch keine gemessene Verfügbarkeitshistorie.</p></div>
   </div></div></section>
 
  <!-- 5 News -->
@@ -240,9 +250,9 @@ footer{margin-top:24px;padding-top:18px;border-top:1px solid var(--ln);display:f
  <section class="scene" id="s-faq"><div class="bg" style="background-image:url(img/bg_map4.jpg)"></div><div class="shade" style="background:rgba(5,5,6,.9)"></div><div class="in">
   <span class="kick rv" data-t="k6">Hilfe &amp; Start</span><h2 class="rv" style="--d:1" data-t="q0">In drei Schritten spielen</h2>
   <div class="fq"><div class="howto rv" style="--d:2"><div><b>1</b><span><h4 data-t="hw0">Setup herunterladen</h4><p data-t="hw0p">Lade das AREX Setup und installiere den Launcher.</p></span></div><div><b>2</b><span><h4 data-t="hw1">Anmelden</h4><p data-t="hw1p">Melde dich mit Discord an oder spiele als Gast.</p></span></div><div><b>3</b><span><h4 data-t="hw2">Installieren &amp; spielen</h4><p data-t="hw2p">Ein Klick im Launcher installiert AREX – danach geht es direkt los.</p></span></div>
-   <div class="cta"><h3 data-t="cta">Bereit für AREX?</h3><button class="btn w mag" id="dl2"><span data-t="dl">Launcher herunterladen</span></button></div></div>
+   <div class="cta"><h3 data-t="cta">Bereit für AREX?</h3><button class="btn w cta-static" id="dl2"><span data-t="dl">Launcher herunterladen</span></button></div></div>
    <div class="rv" style="--d:3" id="faq"></div></div>
-  <footer><span class="logo">AREX</span><span>© 2026 AREX</span><a href="#live" data-go="live" data-t="n3">Live</a><a href="#coins" data-go="coins">Coins</a><a href="https://discord.gg/fwahJWQkXR" target="_blank" rel="noopener">Discord</a><span class="sp"></span><span data-t="credit">Charakter-Grundkörper: „Rigged Base Mesh“ von Eliber, CC BY 3.0</span></footer></div></section>
+  <footer><span class="logo">AREX</span><span>© 2026 AREX</span><span data-t="n3">Live</span><span>Coins</span><a href="https://discord.gg/fwahJWQkXR" target="_blank" rel="noopener">Discord</a><span class="sp"></span><span data-t="credit">Charakter-Grundkörper: „Rigged Base Mesh“ von Eliber, CC BY 3.0</span></footer></div></section>
 </main>
 
 <div class="mod" id="co" role="dialog" aria-modal="true" aria-labelledby="coT"><div class="mbox">
@@ -262,19 +272,19 @@ footer{margin-top:24px;padding-top:18px;border-top:1px solid var(--ln);display:f
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const T = {
- de: { n0:'Start', n1:'Spiel', n3:'Live', n4:'News', n5:'Coins', n6:'FAQ', online:'Server online', players:'Spieler', discord:'Discord beitreten', k0:'Ego-Shooter · Jetzt online', h0:'Zehn Spieler. Eine Karte. Keine zweite Chance. Präzises Gunplay, schnelle Respawns und ein Sieger – im Free for All und in der Arena.', dl:'Launcher herunterladen', st0:'Spieler online', st1:'Server', st1v:'Online', st2:'Launcher', st3:'Modi', scroll:'Scrollen',
+ de: { loading:'Verbinde …', offline:'Offline', unavailable:'Nicht erreichbar', reachable:'Erreichbar', unknown:'Nicht geprüft', noHistory:'Noch keine Messwerte', noEntries:'Noch keine Ranglisteneinträge', noData:'Keine Live-Daten verfügbar', updated:'Zuletzt aktualisiert', n0:'Start', n1:'Spiel', n3:'Live', n4:'News', n5:'Coins', n6:'FAQ', online:'Server online', players:'Spieler', discord:'Discord beitreten', k0:'Ego-Shooter · Jetzt online', h0:'Zehn Spieler. Eine Karte. Keine zweite Chance. Präzises Gunplay, schnelle Respawns und ein Sieger – im Free for All und in der Arena.', dl:'Launcher herunterladen', st0:'Spieler online', st1:'Server', st1v:'Online', st2:'Launcher', st3:'Modi', scroll:'Tabs links',
   k1:'Das Spiel', g0:'Redwood Depot', g1:'Ein Industriegelände voller Lagerhallen, Container und enger Gassen – rundum eingezäunt, gebaut für schnelle Gefechte auf kurze und mittlere Distanz.', ranked:'RANG', m0:'Jeder gegen jeden. Wer zuerst 30 Gegner ausschaltet, gewinnt.', m1:'Sammle Hype-Punkte für Eliminierungen, Kopfschüsse und Serien – und steig durch die Divisionen.', f0:'Spieler pro Runde', f1:'Waffen: Karabiner, Pistole, Messer', f2:'Emotes mit eigener Musik',
   
-  k3:'Live-Tracker', l0:'Was gerade läuft', l1:'Spieler online', demo:'Vorschau mit Beispieldaten.', l2:'Höchstwert heute', l3:'Spieler gleichzeitig', l4:'Matches heute', l5:'Free for All & Arena', l6:'Spielersuche', l7:'Durchschnitt Europa', l8:'Bestenliste', t0:'Kills', t1:'Siege', t2:'Hype', t3:'Spieler', t4:'Wert', l9:'Serverstatus', sv0:'Spielserver', sv1:'Anmeldung (Discord)', sv2:'Launcher & Updates', ok:'Betriebsbereit', l10:'Verfügbarkeit der letzten 90 Tage',
+  k3:'Live-Tracker', l0:'Was gerade läuft', l1:'Spieler online', demo:'Live-Daten werden geladen.', l2:'Höchstwert heute', l3:'Spieler gleichzeitig', l4:'Matches heute', l5:'Free for All & Arena', l6:'Spielersuche', l7:'Noch keine Messung', l8:'Bestenliste', t0:'Kills', t1:'Siege', t2:'Hype', t3:'Spieler', t4:'Wert', l9:'Serverstatus', sv0:'Spielserver', sv1:'Anmeldung (Discord)', sv2:'Launcher & Updates', ok:'Betriebsbereit', l10:'Noch keine gemessene Verfügbarkeitshistorie.',
   k4:'Neuigkeiten', n_0:'News', k5:'AREX Coins', c0:'Coins aufladen', c1:'Mit AREX Coins kaufst du Outfits, Waffen-Skins, Emotes und den Battle Pass. Die gleichen Pakete findest du auch im Spiel unter Item-Shop › AREX Coins.', tr0:'Sichere Zahlung mit PayPal', tr1:'Sofort im Konto', tr2:'Support über Discord',
   k6:'Hilfe & Start', q0:'In drei Schritten spielen', hw0:'Setup herunterladen', hw0p:'Lade das AREX Setup und installiere den Launcher.', hw1:'Anmelden', hw1p:'Melde dich mit Discord an oder spiele als Gast.', hw2:'Installieren & spielen', hw2p:'Ein Klick im Launcher installiert AREX – danach geht es direkt los.', cta:'Bereit für AREX?', credit:'Charakter-Grundkörper: „Rigged Base Mesh“ von Eliber, CC BY 3.0',
   ch:'Kasse', cs0:'1 · Paket', cs1:'2 · Konto', cs2:'3 · Bezahlen', next:'Weiter', back:'Zurück', fn:'Spielername', fe:'E-Mail für die Quittung', agb:'Ich akzeptiere die Nutzungsbedingungen und stimme zu, dass die Coins sofort gutgeschrieben werden.', paywith:'Bezahlen mit', payerr:'Die Zahlung ist noch nicht eingerichtet. Bitte versuche es später erneut.', secure:'Zahlungsabwicklung über PayPal',
   soon:'Der Launcher-Download ist bald verfügbar – tritt unserem Discord bei, um nichts zu verpassen.', coins:'Coins', bonus:'Bonus', popular:'BELIEBT', best:'BESTER WERT', buy:'Kaufen', pack:'Paket', total:'Gesamt', name:'Spielername', mail:'E-Mail', errName:'Bitte gib deinen Spielernamen ein (mind. 2 Zeichen).', errMail:'Bitte gib eine gültige E-Mail-Adresse ein.', errAgb:'Bitte akzeptiere die Nutzungsbedingungen.', incl:'inkl. MwSt.',
   tick:['Free for All', 'Arena', 'Redwood Depot', '10 Spieler', 'Waffen-Skins', 'Emotes mit Musik', 'Battle Pass', 'Kostenlos spielen'] },
- en: { n0:'Home', n1:'Game', n3:'Live', n4:'News', n5:'Coins', n6:'FAQ', online:'Servers online', players:'players', discord:'Join Discord', k0:'First-person shooter · Now live', h0:'Ten players. One map. No second chances. Precise gunplay, fast respawns and one winner – in Free for All and the Arena.', dl:'Download launcher', st0:'Players online', st1:'Servers', st1v:'Online', st2:'Launcher', st3:'Modes', scroll:'Scroll',
+ en: { loading:'Connecting …', offline:'Offline', unavailable:'Unavailable', reachable:'Reachable', unknown:'Not checked', noHistory:'No measurements yet', noEntries:'No leaderboard entries yet', noData:'Live data unavailable', updated:'Last updated', n0:'Home', n1:'Game', n3:'Live', n4:'News', n5:'Coins', n6:'FAQ', online:'Servers online', players:'players', discord:'Join Discord', k0:'First-person shooter · Now live', h0:'Ten players. One map. No second chances. Precise gunplay, fast respawns and one winner – in Free for All and the Arena.', dl:'Download launcher', st0:'Players online', st1:'Servers', st1v:'Online', st2:'Launcher', st3:'Modes', scroll:'Use the tabs',
   k1:'The game', g0:'Redwood Depot', g1:'An industrial yard full of warehouses, containers and tight alleys – fenced in all around, built for fast fights at short and mid range.', ranked:'RANKED', m0:'Everyone against everyone. First to 30 eliminations wins.', m1:'Earn hype points for eliminations, headshots and streaks – and climb the divisions.', f0:'players per match', f1:'weapons: carbine, pistol, knife', f2:'emotes with their own music',
   
-  k3:'Live tracker', l0:'Happening now', l1:'Players online', demo:'Preview with sample data.', l2:'Today’s peak', l3:'concurrent players', l4:'Matches today', l5:'Free for All & Arena', l6:'Matchmaking', l7:'Europe average', l8:'Leaderboard', t0:'Kills', t1:'Wins', t2:'Hype', t3:'Player', t4:'Score', l9:'Server status', sv0:'Game servers', sv1:'Sign-in (Discord)', sv2:'Launcher & updates', ok:'Operational', l10:'Uptime over the last 90 days',
+  k3:'Live tracker', l0:'Happening now', l1:'Players online', demo:'Loading live data.', l2:'Today’s peak', l3:'concurrent players', l4:'Matches today', l5:'Free for All & Arena', l6:'Matchmaking', l7:'Not measured yet', l8:'Leaderboard', t0:'Kills', t1:'Wins', t2:'Hype', t3:'Player', t4:'Score', l9:'Server status', sv0:'Game servers', sv1:'Sign-in (Discord)', sv2:'Launcher & updates', ok:'Operational', l10:'No measured uptime history yet.',
   k4:'Latest', n_0:'News', k5:'AREX Coins', c0:'Top up coins', c1:'Spend AREX Coins on outfits, weapon skins, emotes and the Battle Pass. You’ll find the same packs in-game under Item Shop › AREX Coins.', tr0:'Secure payment with PayPal', tr1:'Instantly in your account', tr2:'Support on Discord',
   k6:'Help & start', q0:'Play in three steps', hw0:'Download the setup', hw0p:'Get the AREX setup and install the launcher.', hw1:'Sign in', hw1p:'Sign in with Discord or play as a guest.', hw2:'Install & play', hw2p:'One click in the launcher installs AREX – then you’re in.', cta:'Ready for AREX?', credit:'Character base mesh: “Rigged Base Mesh” by Eliber, CC BY 3.0',
   ch:'Checkout', cs0:'1 · Pack', cs1:'2 · Account', cs2:'3 · Payment', next:'Next', back:'Back', fn:'Player name', fe:'Email for your receipt', agb:'I accept the terms of use and agree that the coins are credited immediately.', paywith:'Pay with', payerr:'Payment has not been set up yet. Please try again later.', secure:'Payment processed by PayPal',
@@ -285,7 +295,6 @@ const FAQ = { de: [['Kostet AREX etwas?', 'Nein. AREX ist kostenlos spielbar. Co
 const NEWS = { de: [['24. Nov. 2026', 'AREX ist jetzt online', 'Der kompromisslose Ego-Shooter ist da: zehn Spieler, Redwood Depot, Free for All und Arena.', 'img/hero.jpg', 1], ['24. Nov. 2026', 'Battle Pass Saison 1', '60 Stufen, 37 exklusive Items – von AREX Elite bis Karambit Noir. Nur im Battle Pass, nie im Shop.', 'img/w_karambit_noir.jpg'], ['24. Nov. 2026', 'Neue Waffen-Skins im Shop', 'Nebula Violett, Seraph Jade, Karambit Karmesin, Schmetterling Gold und mehr – täglich wechselnd im Item-Shop.', 'img/w_nebula_violet.jpg'], ['24. Nov. 2026', 'Die Arena ist zurück', 'Sammle Hype-Punkte, steig durch die Divisionen und zeig, wer oben steht.', 'img/map1.jpg'], ['23. Nov. 2026', 'Emotes mit eigener Musik', 'Neun neue Emotes vom Luftschlagzeug bis zum Plattenleger – jedes mit eigenem Song.', 'img/lobby.jpg']],
   en: [['Nov 24, 2026', 'AREX is now live', 'The uncompromising shooter is here: ten players, Redwood Depot, Free for All and Arena.', 'img/hero.jpg', 1], ['Nov 24, 2026', 'Battle Pass Season 1', '60 tiers, 37 exclusive items – from AREX Elite to Karambit Noir. Battle Pass only, never in the shop.', 'img/w_karambit_noir.jpg'], ['Nov 24, 2026', 'New weapon skins in the shop', 'Nebula Violet, Seraph Jade, Karambit Crimson, Butterfly Gold and more – rotating daily in the item shop.', 'img/w_nebula_violet.jpg'], ['Nov 24, 2026', 'The Arena is back', 'Earn hype points, climb the divisions and show who’s on top.', 'img/map1.jpg'], ['Nov 23, 2026', 'Emotes with their own music', 'Nine new emotes from air drums to DJ – each with its own song.', 'img/lobby.jpg']] };
 const PACKS = [[1000, 0, 4.99], [2800, 300, 12.99, 'popular'], [5000, 800, 19.99], [13500, 3500, 49.99, 'best']];
-const NAMES = ['NovaStrike', 'ShadowFox', 'Nino', 'LunaWolf', 'GlitchGhost', 'IronMike', 'FrostByte', 'Phoenix', 'ViperX', 'Kraken'];
 let L = 'de'; try { const s = localStorage.getItem('arexLang'); if (s === 'de' || s === 'en') L = s; } catch (e) { }
 const t = k => T[L][k] ?? T.de[k] ?? k;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -309,47 +318,80 @@ function go(name, fromHash) { const i = ORDER.indexOf(name); if (i < 0 || i === 
 addEventListener('resize', pill);
 // Szenenbilder vorab dekodieren – kein Nachladen beim Wechsel
 ['hero', 'depot', 'arex', 'map0', 'map1', 'map2', 'map3', 'map4', 'w_karambit_noir', 'w_nebula_violet', 'lobby'].forEach(n => { const im = new Image(); im.decoding = 'async'; im.src = 'img/' + n + '.jpg'; if (im.decode) im.decode().catch(() => { }); });
-$$('#nav button').forEach(b => b.onclick = () => go(b.dataset.s)); $$('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.go); });
-$('.logo').onclick = e => { e.preventDefault(); go('start'); };
-addEventListener('hashchange', () => go(location.hash.slice(1) || 'start', true));
-const step = d => { if (busy) return; go(ORDER[Math.max(0, Math.min(ORDER.length - 1, cur + d))]); };
-// Mausrad/Touchpad: genau EIN Szenenwechsel pro Geste. Nachlaufende Ereignisse (Glättung, Trägheit) werden ignoriert,
-// bis das Rad mindestens 420 ms ruht. Eine Geste, die Inhalte gescrollt hat, löst keinen Wechsel aus.
-const WH = { acc: 0, last: 0, armed: true, used: false };
-addEventListener('wheel', e => { if ($('#co').classList.contains('on')) return; const now = performance.now();
-  if (now - WH.last > 420) { WH.armed = true; WH.acc = 0; WH.used = false; } WH.last = now;
-  const tg = e.target instanceof Element ? e.target : document.body; if (tg.closest('.news')) return;
-  const inn = tg.closest('.in'); const dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
-  if (inn && inn.scrollHeight > inn.clientHeight + 4) { const atEnd = inn.scrollTop + inn.clientHeight >= inn.scrollHeight - 2, atTop = inn.scrollTop <= 0; if ((dy > 0 && !atEnd) || (dy < 0 && !atTop)) { WH.used = true; return; } }
-  if (busy || !WH.armed || WH.used) return; WH.acc += dy; if (Math.abs(WH.acc) >= 40) { WH.armed = false; const d = WH.acc > 0 ? 1 : -1; WH.acc = 0; step(d); } }, { passive: true });
-addEventListener('keydown', e => { if ($('#co').classList.contains('on')) { if (e.key === 'Escape') closeCo(); return; } if (e.target.matches('input')) return; if (['ArrowDown', 'PageDown'].includes(e.key)) step(1); if (['ArrowUp', 'PageUp'].includes(e.key)) step(-1); });
-{ let y0 = null, x0 = 0; addEventListener('touchstart', e => { y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; }, { passive: true });
-  addEventListener('touchend', e => { if (y0 === null || $('#co').classList.contains('on')) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (e.target.closest('.news,.in')) { if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('.news')) step(dx < 0 ? 1 : -1); y0 = null; return; } y0 = null; }, { passive: true }); }
+$$('#nav button').forEach(b => b.onclick = () => go(b.dataset.s));
+// Seitenwechsel ausschließlich über die Tabs; Rad, Touch und Navigationstasten scrollen Inhalte.
+addEventListener('keydown', e => { if ($('#co').classList.contains('on') && e.key === 'Escape') closeCo(); });
 // ---------- Sprache
 function applyLang() { document.documentElement.lang = L; $$('[data-t]').forEach(e => { const v = t(e.dataset.t); if (typeof v === 'string') e.textContent = v; }); $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
   const tk = t('tick'); $('#tick').innerHTML = [...tk, ...tk, ...tk, ...tk].map(x => `<span>${esc(x)}</span>`).join('');
   $('#faq').innerHTML = FAQ[L].map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   $('#news').innerHTML = NEWS[L].map(([d, h, p, im, f]) => `<article class="card nc ${f ? 'feat' : ''}"><div class="im" style="background-image:url(${im})"></div><div class="tx"><small>${esc(d)}</small><h3>${esc(h)}</h3><p>${esc(p)}</p></div></article>`).join('');
   $('#packs').innerHTML = PACKS.map(([c, b, p, tag], i) => `<button class="card pk tilt ${tag === 'best' ? 'best' : ''}" data-p="${i}"><i class="sheen"></i>${tag ? `<span class="pop">${t(tag)}</span>` : ''}<span class="coin"><i>A</i><i></i><i></i></span><b>${fmt(c + b)}</b><span class="bon">${b ? '+' + fmt(b) + ' ' + t('bonus') : t('coins')}</span><span class="pr"><span>${eur(p)}</span><span class="btn w sm" style="height:36px;padding:0 14px;font-size:15px">${t('buy')}</span></span></button>`).join('');
-  $$('#packs .pk').forEach(b => b.onclick = () => openCo(+b.dataset.p)); bindTilt(); renderLB(); try { localStorage.setItem('arexLang', L); } catch (e) { } }
+  $$('#packs .pk').forEach(b => b.onclick = () => openCo(+b.dataset.p)); bindTilt(); renderLive(); try { localStorage.setItem('arexLang', L); } catch (e) { } }
 $$('.lang button').forEach(b => b.onclick = () => { L = b.dataset.l; applyLang(); });
 // ---------- Galerie
 $('#gal').innerHTML = [['map0', 'Lagerhof'], ['map3', 'Container'], ['map1', 'Gasse'], ['map2', 'Werkstor'], ['map4', 'Rückseite']].map(([f, c]) => `<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
-// ---------- Live
-const DATA = []; { let v = 1180; for (let i = 0; i < 60; i++) { v += (Math.random() - .45) * 40; v = Math.max(980, Math.min(1420, v)); DATA.push(v); } }
-function drawChart() { const c = $('#chart'); if (!c || !c.clientWidth) return; const W2 = c.width = c.clientWidth * devicePixelRatio, H = c.height = c.clientHeight * devicePixelRatio, g = c.getContext('2d'); const mn = Math.min(...DATA) - 60, mx = Math.max(...DATA) + 60, p = 30 * devicePixelRatio;
-  const X = i => i / (DATA.length - 1) * (W2 - p) + p * .2, Y = v => H - p * .6 - (v - mn) / (mx - mn) * (H - p * 1.4);
-  g.clearRect(0, 0, W2, H); g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1; g.fillStyle = 'rgba(255,255,255,.4)'; g.font = `${11 * devicePixelRatio}px Inter,sans-serif`;
-  for (let k = 0; k < 4; k++) { const v = mn + (mx - mn) * k / 3, y = Y(v); g.beginPath(); g.moveTo(p * .2, y); g.lineTo(W2, y); g.stroke(); if (W2 > 520 * devicePixelRatio) g.fillText(fmt(Math.round(v / 10) * 10), W2 - 52 * devicePixelRatio, y - 5 * devicePixelRatio); }
-  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(255,255,255,.28)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.beginPath(); DATA.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.lineTo(X(DATA.length - 1), H); g.lineTo(X(0), H); g.fillStyle = gr; g.fill();
-  g.beginPath(); DATA.forEach((v, i) => i ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v))); g.strokeStyle = '#fff'; g.lineWidth = 2.2 * devicePixelRatio; g.shadowColor = 'rgba(255,255,255,.6)'; g.shadowBlur = 12; g.stroke(); g.shadowBlur = 0;
-  const lx = X(DATA.length - 1), ly = Y(DATA[DATA.length - 1]); g.fillStyle = '#fff'; g.beginPath(); g.arc(lx, ly, 5 * devicePixelRatio, 0, 6.28); g.fill(); }
+// ---------- Live: ausschließlich Messwerte des öffentlichen AREX-Backends
+const API_BASE = 'https://q9shwqstfk.apps.bot-hosting.cloud';
+let LIVE = null, LIVE_REACH = false, LIVE_CHECKED = false, liveBusy = false, liveTimer = null, LBK = 'k';
+const metric = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+const valueText = value => metric(value) === null ? '—' : fmt(value);
+function series() { return LIVE && Array.isArray(LIVE.series) ? LIVE.series.filter(p => p && metric(p.n) !== null && Number.isFinite(p.t)).sort((a, b) => a.t - b.t) : []; }
+function drawChart() {
+  const c = $('#chart'); if (!c || !c.clientWidth) return;
+  const dp = Math.min(2, devicePixelRatio || 1), w = Math.round(c.clientWidth * dp), h = Math.round(c.clientHeight * dp);
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  const g = c.getContext('2d'), points = series(), p = 30 * dp;
+  g.clearRect(0, 0, w, h); g.font = (11 * dp) + 'px Inter,sans-serif';
+  if (!points.length) { g.fillStyle = 'rgba(255,255,255,.4)'; g.textAlign = 'center'; g.fillText(t(LIVE_REACH ? 'noHistory' : LIVE_CHECKED ? 'noData' : 'demo'), w / 2, h / 2); g.textAlign = 'left'; return; }
+  const maximum = Math.max(1, ...points.map(q => q.n)), first = points[0].t, span = Math.max(1, points[points.length - 1].t - first);
+  const X = q => points.length === 1 ? w / 2 : p * .2 + (q.t - first) / span * (w - p), Y = n => h - p * .6 - n / maximum * (h - p * 1.4);
+  g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1; g.fillStyle = 'rgba(255,255,255,.4)';
+  for (let k = 0; k < 4; k++) { const n = maximum * k / 3, y = Y(n); g.beginPath(); g.moveTo(p * .2, y); g.lineTo(w, y); g.stroke(); if (w > 520 * dp) g.fillText(fmt(Math.round(n)), w - 52 * dp, y - 5 * dp); }
+  if (points.length > 1) {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,.28)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.beginPath(); points.forEach((q, i) => i ? g.lineTo(X(q), Y(q.n)) : g.moveTo(X(q), Y(q.n))); g.lineTo(X(points[points.length - 1]), h); g.lineTo(X(points[0]), h); g.fillStyle = gr; g.fill();
+    g.beginPath(); points.forEach((q, i) => i ? g.lineTo(X(q), Y(q.n)) : g.moveTo(X(q), Y(q.n))); g.strokeStyle = '#fff'; g.lineWidth = 2.2 * dp; g.shadowColor = 'rgba(255,255,255,.6)'; g.shadowBlur = 12; g.stroke(); g.shadowBlur = 0;
+  }
+  const last = points[points.length - 1]; g.fillStyle = '#fff'; g.beginPath(); g.arc(X(last), Y(last.n), 5 * dp, 0, 6.28); g.fill();
+}
+function renderLB() {
+  const key = { k: 'kills', w: 'wins', h: 'arena' }[LBK], rows = LIVE && LIVE.leaderboards && LIVE.leaderboards[key];
+  const real = Array.isArray(rows) ? rows.filter(p => p && typeof p.name === 'string' && metric(p.value) !== null).slice(0, 8) : [];
+  $('#lb').innerHTML = real.length ? real.map((p, i) => '<tr class="r' + (i + 1) + '" style="--k:' + i + '"><td>' + (i + 1) + '</td><td>' + esc(p.name) + '</td><td>' + fmt(p.value) + '</td></tr>').join('') : '<tr><td colspan="3" class="note">' + esc(t(Array.isArray(rows) && LIVE_REACH ? 'noEntries' : LIVE_CHECKED ? 'noData' : 'demo')) + '</td></tr>';
+}
+function renderLive() {
+  const available = LIVE && LIVE_REACH, online = available && LIVE.online === true;
+  $('#onl').textContent = $('#s0').textContent = valueText(available ? LIVE.players : null);
+  $('#peak').textContent = valueText(available ? LIVE.peakToday : null); $('#mt').textContent = valueText(available ? LIVE.matchesToday : null);
+  $('#serverLabel').textContent = online ? t('online') : !LIVE_CHECKED ? t('loading') : available ? t('offline') : t('unavailable');
+  $('#serverState').textContent = online ? t('st1v') : !LIVE_CHECKED ? '—' : available ? t('offline') : '—';
+  $('.status').classList.toggle('offline', !online);
+  $('#serverReach').textContent = LIVE_REACH ? t('reachable') : LIVE_CHECKED ? t('unavailable') : '—';
+  $('#srvGame').textContent = online ? t('ok') : available ? t('offline') : '—';
+  $('#srvAuth').textContent = $('#srvUpdate').textContent = t('unknown');
+  $('#liveNote').textContent = available ? t('updated') + ' · ' + new Date(LIVE.time).toLocaleTimeString(L === 'de' ? 'de-DE' : 'en-GB') : t(LIVE_CHECKED ? 'noData' : 'demo');
+  drawChart(); renderLB();
+}
+async function liveRequest(route) {
+  const r = await fetch(API_BASE + route, { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const data = await r.json(); if (!data || metric(data.players) === null) throw new Error('Invalid live response'); return data;
+}
+async function refreshLive() {
+  if (liveBusy) return; clearTimeout(liveTimer);
+  if (document.hidden) { liveTimer = setTimeout(refreshLive, 15000); return; }
+  liveBusy = true;
+  try {
+    let data; try { data = await liveRequest('/api/public/stats'); } catch (e) { data = await liveRequest('/api/status'); }
+    LIVE = { ...data, time: Number.isFinite(data.time) ? data.time : Date.now() }; LIVE_REACH = true;
+  } catch (e) { LIVE = null; LIVE_REACH = false; }
+  finally { LIVE_CHECKED = true; liveBusy = false; renderLive(); liveTimer = setTimeout(refreshLive, 15000); }
+}
 const chartRO = new ResizeObserver(() => drawChart()); chartRO.observe($('#chart'));
-setInterval(() => { let v = DATA[DATA.length - 1] + (Math.random() - .47) * 34; v = Math.max(980, Math.min(1440, v)); DATA.push(v); DATA.shift(); const n = Math.round(v); $('#onl').textContent = fmt(n); $('#s0').textContent = fmt(n); if (ORDER[cur] === 'live') drawChart(); }, 2000);
-let LBK = 'k'; function renderLB() { const seed = { k: [412, 389, 361, 340, 318, 297, 281, 266], w: [61, 57, 52, 48, 45, 41, 38, 36], h: [9840, 9310, 8770, 8420, 8010, 7790, 7400, 7180] }[LBK];
-  $('#lb').innerHTML = seed.map((v, i) => `<tr class="r${i + 1}" style="--k:${i}"><td>${i + 1}</td><td>${esc(NAMES[(i * 3 + (LBK === 'w' ? 2 : LBK === 'h' ? 5 : 0)) % NAMES.length])}</td><td>${fmt(v)}</td></tr>`).join(''); }
 $$('#lbt button').forEach(b => b.onclick = () => { LBK = b.dataset.k; $$('#lbt button').forEach(x => x.classList.toggle('on', x === b)); renderLB(); });
-$('#up').innerHTML = Array.from({ length: 90 }, (_, i) => `<i class="${i === 37 ? 'd' : ''}"></i>`).join('');
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshLive(); });
+refreshLive();
 // ---------- News-Pfeile
 const nsc = d => { const n = $('#news'), c = n.querySelector('.nc'); n.scrollBy({ left: d * ((c ? c.offsetWidth : 400) + 18), behavior: 'smooth' }); };
 $('#nl').onclick = () => nsc(-1); $('#nr').onclick = () => nsc(1);
@@ -369,9 +411,8 @@ $('#b2').onclick = () => { STEP = 1; renderCo(); }; $('#b3').onclick = () => { S
 $('#n2').onclick = () => { const n = $('#iname').value.trim(), m = $('#imail').value.trim(); const h = $('#h2'); if (n.length < 2) return h.textContent = t('errName'); if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(m)) return h.textContent = t('errMail'); if (!$('#iagb').checked) return h.textContent = t('errAgb'); h.textContent = ''; STEP = 3; renderCo(); };
 $('#pay').onclick = () => { const e = $('#perr'); e.classList.remove('on'); e.offsetWidth; e.classList.add('on'); };
 $('#cox').onclick = closeCo; $('#co').onclick = e => { if (e.target.id === 'co') closeCo(); };
-// ---------- Neigen, Lichtschein, magnetische Knöpfe
+// ---------- Neigen und Lichtschein
 function bindTilt() { $$('.tilt').forEach(el => { if (el._b) return; el._b = 1; el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; el.style.transform = `perspective(900px) rotateY(${(x - .5) * 8}deg) rotateX(${(.5 - y) * 8}deg)`; el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%'); }); el.addEventListener('pointerleave', () => el.style.transform = ''); }); }
-$$('.mag').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .15}px ${(e.clientY - r.top - r.height / 2) * .25}px`; }); b.addEventListener('pointerleave', () => b.style.translate = ''); });
 const glow = $('#glow'); let gx = innerWidth / 2, gy = innerHeight / 2, gp = 0; glow.style.transform = `translate3d(${gx}px,${gy}px,0)`; addEventListener('pointermove', e => { gx = e.clientX; gy = e.clientY; if (gp) return; gp = requestAnimationFrame(() => { gp = 0; glow.style.transform = `translate3d(${gx}px,${gy}px,0)`; }); }, { passive: true });
 // ---------- Partikel
 { const c = $('#fx'), g = c.getContext('2d'); let W3 = 0, H3 = 0; const P = []; const DP = Math.min(1, devicePixelRatio || 1); const rs = () => { W3 = c.width = innerWidth * DP; H3 = c.height = innerHeight * DP; c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px'; }; rs(); addEventListener('resize', rs);

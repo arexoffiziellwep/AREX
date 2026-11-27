@@ -6,4 +6,4 @@ AREX ist ein kostenloser Ego-Shooter für Windows mit eigenem Launcher und Disco
 
 Lade **AREX-Setup.exe** herunter, installiere den Launcher und starte AREX darüber. Unterstützt werden Windows 10 und 11 (64 Bit).
 
-Dieses Repository enthält die öffentliche AREX-Webseite. Der Live-Tracker zeigt Beispieldaten; Zahlungen für Coins sind noch nicht eingerichtet. Spiel und Launcher werden als Download im Release-Bereich bereitgestellt.
+Dieses Repository enthält die öffentliche AREX-Webseite. Der Live-Tracker zeigt echte öffentliche Servermesswerte und Bestenlisten aus dem AREX-Backend. Noch nicht gemessene Werte bleiben als solche gekennzeichnet. Zahlungen für Coins sind noch nicht eingerichtet. Spiel und Launcher werden als Download im Release-Bereich bereitgestellt.
