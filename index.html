@@ -607,7 +607,7 @@ const api = async (route, o = {}) => { const r = await fetch(API_BASE + route, {
   let d = {}; try { d = await r.json(); } catch (e) { } if (r.status === 401 && SES) saveSes(null); if (!r.ok) { const e = new Error(d.error || ('HTTP ' + r.status)); e.status = r.status; throw e; } return d; };
 const avHTML = (u, n) => u ? `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=&quot;av&quot;>${esc((n || '?')[0].toUpperCase())}</span>'">` : `<span class="av">${esc((n || '?')[0].toUpperCase())}</span>`;
 const DC_SVG = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.5 1a15.4 15.4 0 0 0-6 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3A17 17 0 0 0 1.5 17a16.7 16.7 0 0 0 5.1 2.6l1.1-1.7c-.6-.2-1.2-.5-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.2 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7A16.7 16.7 0 0 0 22.5 17a17 17 0 0 0-2.9-11.7zM8.7 14.6c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9.9 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>';
-async function login() { try { const a = await api('/api/public/auth'); const st = Math.random().toString(36).slice(2) + Date.now().toString(36); try { sessionStorage.setItem('arexState', st); } catch (e) { }
+async function login() { try { const a = await api('/api/public/auth'); const st = Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2, '0')).join(''); sessionStorage.setItem('arexState', JSON.stringify({ value: st, expires: Date.now() + 10 * 60 * 1000 }));
     location.href = 'https://discord.com/oauth2/authorize?client_id=' + encodeURIComponent(a.clientId) + '&response_type=token&scope=identify&redirect_uri=' + encodeURIComponent(location.origin + location.pathname) + '&state=' + st; } catch (e) { alert(t('lgErr')); } }
 async function logout() { try { await api('/api/auth/logout', { method: 'POST' }); } catch (e) { } saveSes(null); loadComm(); }
 function renderAcct() { const el = $('#acct'); if (!el) return;
@@ -617,8 +617,8 @@ function renderAcct() { const el = $('#acct'); if (!el) return;
   $$('.dclog').forEach(b => b.onclick = login); }
 addEventListener('click', () => { const m = $('#acct .me'); m && m.classList.remove('open'); });
 // Rückkehr von Discord: Token gegen AREX-Sitzung tauschen (genau wie im Launcher)
-(async () => { const h = new URLSearchParams(location.hash.slice(1)); const tok = h.get('access_token'); if (!tok) { if (SES) api('/api/me').then(d => { if (d && d.name) { SES.player = { ...SES.player, name: d.name, avatar: d.avatar }; saveSes(SES); } }).catch(() => { }); return; }
-  let ok = false; try { ok = h.get('state') === sessionStorage.getItem('arexState'); sessionStorage.removeItem('arexState'); } catch (e) { }
+(async () => { const h = new URLSearchParams(location.hash.slice(1)); const tok = h.get('access_token'); if (!tok) { if (SES) api('/api/me').then(d => { if (d && d.player) { SES.player = { ...SES.player, name: d.player.name, avatar: d.player.avatar }; saveSes(SES); } }).catch(() => { }); return; }
+  let ok = false; try { const expected = JSON.parse(sessionStorage.getItem('arexState') || 'null'); sessionStorage.removeItem('arexState'); ok = !!(expected && expected.value && expected.expires > Date.now() && h.get('state') === expected.value); } catch (e) { }
   try { history.replaceState(null, '', location.pathname + '#comm'); } catch (e) { }
   if (!ok) return; try { const r = await api('/api/auth/discord', { method: 'POST', body: { token: tok } }); saveSes({ session: r.session, exp: r.exp, player: r.player }); } catch (e) { alert(e.message || t('lgErr')); }
   go('comm'); })();
