@@ -308,6 +308,8 @@ body{background:radial-gradient(120% 90% at 50% 0%,#16171b 0%,#08080a 55%,#03030
 .stars svg{fill:rgba(255,255,255,.2)}
 @media(max-width:1760px){.top>a.cta-static{width:40px;padding:0!important;justify-content:center}.top>a.cta-static span{display:none}.top>a.cta-static svg{margin:0!important}}
 @media(max-width:1440px){.top .status{display:none!important}}
+/* Keep account sign-in clear of the centered tabs at laptop widths. */
+@media (min-width:901px) and (max-width:1800px){.top{gap:14px!important;padding-left:18px!important;padding-right:18px!important}.top>.sp{display:none}.top .tnav{position:relative;left:auto;top:auto;transform:none;margin-inline:auto;flex-shrink:0}.top .tnav button{padding:10px 12px}.top .tnav button span{font-size:13px}}
 </style></head><body>
 <div id="intro"><svg viewBox="0 0 520 170"><text x="50%" y="140" text-anchor="middle">AREX</text></svg><div class="bar"><i></i></div></div>
 <canvas id="fx"></canvas><div class="grain"></div><div class="glow" id="glow"></div><div class="cur" id="cur" aria-hidden="true"><div class="cp c1"></div><div class="cp c2"></div><div class="cp c3"><span class="lb" id="curl"></span></div></div>
