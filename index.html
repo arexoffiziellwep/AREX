@@ -311,7 +311,26 @@ body{background:radial-gradient(120% 90% at 50% 0%,#16171b 0%,#08080a 55%,#03030
 /* Keep account sign-in clear of the centered tabs at laptop widths. */
 @media (min-width:901px) and (max-width:1800px){.top{gap:14px!important;padding-left:18px!important;padding-right:18px!important}.top>.sp{display:none}.top .tnav{position:relative;left:auto;top:auto;transform:none;margin-inline:auto;flex-shrink:0}.top .tnav button{padding:10px 12px}.top .tnav button span{font-size:13px}}
 </style><style>@media(min-width:901px) and (max-width:1180px){.top{gap:9px!important;padding-left:14px!important;padding-right:14px!important}.top .tnav{gap:2px}.top .tnav button{padding:9px 7px}.top .tnav button span{font-size:11px}.top .tnav button svg{width:14px;height:14px}.top>.acct{margin:0 4px;flex-shrink:0}.top>.acct>.btn{min-width:116px;padding-left:13px!important;padding-right:13px!important}.top>.lang{flex-shrink:0}.top .lang button{min-width:35px;padding:0 9px}}
-</style><style id="arex-community-clipping">.cmfeed{padding-top:8px;margin-top:-8px;padding-bottom:8px}.cmr .avg{padding:.06em .14em .06em .02em;line-height:1}</style></head><body>
+</style><style id="arex-community-clipping">.cmfeed{padding-top:8px;margin-top:-8px;padding-bottom:8px}.cmr .avg{padding:.06em .14em .06em .02em;line-height:1}</style><style id="arex-simple-1-0">
+/* AREX 1.0 · einfachere Oberfläche (Tabs, Kopfzeile, Karten) – alle Animationen und Szenenübergänge bleiben unverändert */
+.tnav{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:2px!important}
+.tnav button{padding:10px 14px!important;gap:0!important;font:600 14px var(--fi)!important;letter-spacing:.04em!important;color:rgba(255,255,255,.55)!important}
+.tnav button svg{display:none!important}
+.tnav button:hover{color:#fff!important}
+.tnav button.on{color:#fff!important}
+.tnav .pill{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+.tnav .pill::after{animation:none!important;inset:auto 14px 3px 14px!important;height:2px!important;border-radius:2px!important;background:#fff!important;box-shadow:0 0 12px rgba(255,255,255,.55)}
+.top{background:linear-gradient(180deg,rgba(5,5,6,.85),transparent)!important;border-bottom:0!important}
+.stats>*{background:none!important;border:0!important;border-left:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;box-shadow:none!important;padding-left:18px!important}
+@media (max-width:760px){.tnav{background:rgba(8,8,10,.92)!important;border-top:1px solid rgba(255,255,255,.08)!important;border-radius:14px!important;padding:4px!important}.tnav button{padding:10px 8px!important;font-size:12px!important}}
+.lbtabs{background:none!important;border:0!important;padding:0!important;border-bottom:1px solid rgba(255,255,255,.1)!important;border-radius:0!important}
+.lbtabs button{padding:10px 14px!important;font:600 13px var(--fi)!important;letter-spacing:.08em!important}
+.lbtabs button.on{color:#fff!important}
+.lbtabs .lbp{top:auto!important;bottom:-1px!important;height:2px!important;border-radius:2px!important;background:#fff!important;box-shadow:0 0 10px rgba(255,255,255,.5)!important}
+@media (max-width:520px){.row .btn{font-size:15px!important;letter-spacing:.05em!important;padding-left:14px!important;padding-right:14px!important}}
+h2{font-size:clamp(48px,6.9vw,100px)!important;letter-spacing:.012em!important;background:linear-gradient(180deg,#ffffff 0%,#f4f5f8 40%,#b9bbc2 52%,#e6e7ec 62%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:2.2px #eef0f4;filter:drop-shadow(0 6px 22px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(255,255,255,.08))}
+h4{font-weight:800!important}
+</style></head><body>
 <div id="intro"><svg viewBox="0 0 520 170"><text x="50%" y="140" text-anchor="middle">AREX</text></svg><div class="bar"><i></i></div></div>
 <canvas id="fx"></canvas><div class="grain"></div><div class="glow" id="glow"></div><div class="cur" id="cur" aria-hidden="true"><div class="cp c1"></div><div class="cp c2"></div><div class="cp c3"><span class="lb" id="curl"></span></div></div>
 
