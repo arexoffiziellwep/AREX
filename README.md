@@ -13,3 +13,4 @@ Bestehende Spieler erhalten das Launcher-Update beim Start und das Spiel-Update 
 Online-Matches warten auf echte Mitspieler und starten ab zwei Spielern. Es gibt keine öffentlichen Bot-Gegner. Gruppen verwenden Einladungen mit Annahme und gemeinsame Spielersuche, sobald alle bereit sind.
 
 Dieses Repository enthält die öffentliche AREX-Webseite. Spiel und Launcher werden als Download im Release-Bereich bereitgestellt. manifest.json, alle zugehörigen Datenblöcke und SHA256SUMS.txt gehören zum vollständigen Release; der Launcher verarbeitet die Spieldaten automatisch.
+Das spiel ist kompett ohne ki genarirt Claudes einzige aufgabe besteht darin die Bots für den modus mit bots zu erstellen 
