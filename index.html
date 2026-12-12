@@ -353,13 +353,13 @@ h4{font-weight:800!important}
 <main class="scenes" id="scenes">
  <!-- 1 Start -->
  <section class="scene" id="s-start"><div class="bg"></div><div class="shade"></div><div class="in"><div class="hero">
-  <span class="kick rv" data-t="k0">Redwood Depot · Saison 1</span>
-  <h1><img src="img/arex-wordmark.svg" alt="AREX"></h1>
-  <p class="lead rv" style="--d:3" data-t="h0">Tritt in Redwood Depot gegen andere Spieler an. Spiele Free for All oder kämpfe in der Arena um deinen Rang.</p>
+  <span class="kick rv" data-t="k0">Kapitel 1</span>
+  <h1 class="rv" style="--d:1" data-t="seasonTitle">SAISON 1</h1>
+  <p class="lead rv" style="--d:3" data-t="h0">Willkommen in Redwood Depot. Hol dir den Launcher, starte ein Free for All oder kämpfe in der Arena um deinen Rang.</p>
   <div class="row rv" style="--d:4"><button class="btn w cta-static" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-t="dl">Launcher herunterladen</span></button>
-   <a class="btn g cta-static" href="https://discord.gg/fwahJWQkXR" target="_blank" rel="noopener"><span data-t="discord">Discord beitreten</span></a></div>
+   <a class="btn g cta-static" href="https://discord.gg/fwahJWQkXR" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#fff"><path d="M19.6 5.3A16.6 16.6 0 0 0 15.5 4l-.5 1a15.4 15.4 0 0 0-6 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3A17 17 0 0 0 1.5 17a16.7 16.7 0 0 0 5.1 2.6l1.1-1.7c-.6-.2-1.2-.5-1.8-.9l.4-.3a11.9 11.9 0 0 0 11.4 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.7a16.7 16.7 0 0 0 5.1-2.6 17 17 0 0 0-2.9-11.7zM8.5 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg><span data-t="discord">Discord beitreten</span></a></div>
   <div class="stats rv" style="--d:5"><div class="stat"><small data-t="st0">Spieler online</small><b id="s0">—</b></div><div class="stat"><small data-t="st1">Server</small><b id="serverState">—</b></div><div class="stat"><small data-t="st3">Modi</small><b>FFA · Arena</b></div></div>
- </div><div class="scroll-hint"><i></i><span data-t="scroll">Scrollen</span></div></div>
+ </div><section class="tour"><h2 data-t="explore">Entdecke AREX</h2><p data-t="exploreLead">Wie viele Spieler sind gerade online? Sieh dir den Serverstatus und die Spielerzahlen für Redwood Depot an.</p><button type="button" id="exploreLive"><span data-t="toLive">Zum Live-Status</span><span aria-hidden="true">→</span></button></section></div>
   <div class="ticker"><div id="tick"></div></div></section>
 
  <!-- 4 Live -->
@@ -415,41 +415,9 @@ h4{font-weight:800!important}
 <style id="arex-redwood">.top .site-brand{width:clamp(72px,7vw,114px);height:auto;display:block}
 header.top{background:linear-gradient(90deg,#151b24f7,#0b121bf5)!important;border-bottom:1px solid #63819738!important}
 .tnav button{color:#aab8c7}.tnav button.on{color:#eff9ff}
-.scenes #s-start .bg{inset:0!important;background:#0b141f url("img/redwood-keyart.jpg") 69% center/cover no-repeat!important;opacity:1!important;filter:none!important}
-.scenes #s-start .shade{inset:0;background:linear-gradient(90deg,#0b111bf7 0%,#101924eb 19%,#0d1829b0 42%,#0a13272b 72%),linear-gradient(0deg,#0a1422d9,transparent 44%)!important}
-#s-start .in{max-width:none!important;padding-inline:clamp(26px,6.8vw,138px)!important}
-#s-start .hero{justify-content:center;align-items:flex-start;max-width:780px;padding:0;gap:0}
-#s-start .hero h1{width:min(41vw,585px);font-size:0!important;line-height:1!important;margin:clamp(16px,2.4vh,30px) 0}
-#s-start .hero h1{background:none!important;box-shadow:none!important;filter:none!important;text-shadow:none!important} @media(max-width:900px){header.top #acct .dclog{display:inline-flex!important;align-items:center;justify-content:center;min-width:0!important;padding:8px 10px!important;gap:5px!important}header.top #acct .dclog svg{width:15px;height:15px}header.top #acct .dclog span{font-size:11px}header.top #acct{margin:0!important}}
+@media(max-width:900px){header.top #acct .dclog{display:inline-flex!important;align-items:center;justify-content:center;min-width:0!important;padding:8px 10px!important;gap:5px!important}header.top #acct .dclog svg{width:15px;height:15px}header.top #acct .dclog span{font-size:11px}header.top #acct{margin:0!important}}
 @media(max-width:420px){header.top #acct .dclog{position:relative;width:38px!important;height:38px!important;padding:0!important}header.top #acct .dclog svg{width:18px;height:18px}header.top #acct .dclog span{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}header.top .me>span{display:none}}
-#s-start .hero h1 img{display:block;width:100%;height:auto}
-#s-start .kick{font:750 clamp(10px,.87vw,16px)/1.4 Inter,sans-serif;letter-spacing:.18em;color:#9adaff}
-#s-start .kick::before{background:#63c9fa!important}
-#s-start .hero .lead{max-width:510px;color:#dee7ed;font:500 clamp(15px,1.3vw,21px)/1.65 Inter,sans-serif}
-#s-start .hero .row{gap:10px;margin-top:clamp(20px,3vh,36px)}
-#s-start .hero .btn{display:flex;align-items:center;justify-content:center;gap:11px;border-radius:8px;min-height:53px;padding:13px 23px;font:720 15px/1.2 Inter,sans-serif;letter-spacing:0;text-transform:none;font-style:normal}
-#s-start #dl{background:linear-gradient(112deg,#88e7ff,#49c1fa 46%,#2399e9)!important;border:1px solid #c1eaff86!important;color:#071c2a!important;box-shadow:0 4px 20px #02122055!important}
-#s-start .hero .btn.g{background:#17222df0!important;border:1px solid #a6c5dc47!important;color:#eef6fa}
-#s-start .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;margin-top:clamp(26px,4.2vh,52px);width:min(100%,510px);background:#121c27de;border:1px solid #a4c4db3b;border-radius:10px;overflow:hidden}
-#s-start .stat{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:14px 18px!important}
-#s-start .stat+.stat{border-left:1px solid #a1bbce33!important}
-#s-start .stat small{letter-spacing:.065em;color:#a8bed0}
-#s-start .stat b{font-size:clamp(23px,2.1vw,36px)!important;color:#f0f8ff}#s-start .scroll-hint{display:none}
-.scenes .scene:not(#s-start) .bg{background:radial-gradient(ellipse at 82% 0%,#203245 0%,transparent 57%),linear-gradient(125deg,#181e26,#0c131d 72%)!important}
-.scene .card,.scene .q,.scene .cmc{background:linear-gradient(130deg,#232c36ee,#141d28e8)!important;border-color:#809aaf36!important}
-.scene .card:hover,.scene .q:hover{border-color:#86c2e85c!important}
-@media(max-width:760px){
- #s-start .in{padding:22px max(20px,5.5vw) 50px!important}
- #s-start .hero{min-height:100%;height:auto;justify-content:center;max-width:520px;margin-inline:auto}
- #s-start .hero h1{width:min(72vw,330px);margin:16px 0 18px}
- .scenes #s-start .bg{background-position:66% top!important}
- .scenes #s-start .shade{background:linear-gradient(145deg,#09121bd9,#101b26b8 45%,#0c1520fa 80%)!important}
- #s-start .hero .lead{font-size:16px;line-height:1.55}
- #s-start .hero .row{width:100%;gap:8px;margin-top:20px;display:grid;grid-template-columns:1fr}
- #s-start .hero .btn{width:100%;min-height:48px}
- #s-start .stats{margin-top:22px;width:100%}#s-start .stat{padding:12px 9px!important}#s-start .stat small{font-size:9px}
- .top .site-brand{width:61px}
-}</style><style id="arex11">
+</style><style id="arex11">
 :root{--bg:#060d16;--ln:#53728d35;--ln2:#7398b55e;--card:#12233785;--ink:#eef7ff;--g1:#d2e6f4;--g2:#a0b7cc;--g3:#7691a9}
 body{background:#060d16}
 .scenes .scene .bg{background-image:none!important;background:radial-gradient(ellipse at 82% 20%,#123557aa,transparent 58%),linear-gradient(135deg,#0d1a29,#060d16 65%)!important}
@@ -495,12 +463,92 @@ header{background:#0b1524e8!important;border-color:#41617b5c}
 .hero .big span{background-image:linear-gradient(180deg,#f6fcff 25%,#a7d5f1 100%)!important;filter:none!important}
 #s-coins .trust{display:none!important}
 @media(min-width:901px){.hero .lead,.hero>p{max-width:660px}.hero .big{font-size:clamp(110px,17vw,265px);line-height:1!important}}
+
+header.top{background:linear-gradient(100deg,#0c131dfc,#080d15f7)!important;border-bottom:1px solid #8bc4f225!important}
+.top .tnav .pill::after{background:#64d6ff!important;box-shadow:0 0 11px #1aafffc9!important}
+.top .tnav button.on{color:#8edfff!important}
+.top .tnav button:focus-visible,.btn:focus-visible,.tour button:focus-visible{outline:2px solid #81d9ff;outline-offset:3px}
+.scenes #s-start .bg{inset:78px 0 46px!important;background:#080b11!important;opacity:1!important;filter:none!important}
+@media(min-width:901px){
+ .scenes #s-start .bg::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(110vw,max(70vw,calc(232vh - 288px)));aspect-ratio:1961/802;background:url("img/arex-atrium.jpg") center/cover no-repeat;mask-image:linear-gradient(transparent,#000 6%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 44%);mask-composite:intersect}
+}
+.scenes #s-start .shade{inset:0;background:linear-gradient(90deg,#080b11 1%,#080d15f2 26%,#080e18c9 42%,#07182825 69%),linear-gradient(0deg,#060a12 0%,transparent 19%,transparent 77%,#07111d99),radial-gradient(ellipse at 75% 38%,#00aaff29,transparent 58%)!important}
+#s-start .in{padding:0 clamp(24px,7vw,175px)!important;bottom:46px}
+#s-start .hero{align-items:flex-start;max-width:680px;height:auto;min-height:100%;padding:clamp(34px,6vh,92px) 0}
+#s-start .kick{font:800 italic clamp(26px,2.4vw,48px)/1.1 var(--f);text-transform:none;letter-spacing:0;color:#75ddff}
+#s-start .kick:before{display:none}
+#s-start .hero h1{width:100%;font:900 italic clamp(100px,min(12vw,20vh),216px)/1.08 var(--f)!important;letter-spacing:-.018em;white-space:nowrap;margin:0 0 clamp(16px,2.8vh,36px);padding:0 .09em .04em 0;filter:none;text-shadow:none;background:linear-gradient(#fff 19%,#e0f6ff 49%,#75d0ff 93%)!important;background-clip:text!important;color:transparent}
+#s-start .hero .lead,.tour p{color:#bac6d6;font:400 clamp(17px,1.35vw,23px)/1.58 Inter,sans-serif;max-width:min(40vw,590px);margin:0}
+#s-start .hero .row{gap:12px;margin-top:clamp(24px,4vh,42px)}
+#s-start .hero .btn{display:flex;align-items:center;justify-content:center;gap:11px;border-radius:15px;height:clamp(55px,6.7vh,69px);padding:0 clamp(20px,2.1vw,38px);font:700 clamp(15px,1.16vw,19px)/1.15 Inter,sans-serif!important;letter-spacing:0!important;text-transform:none;transition:box-shadow .22s,filter .22s}
+#s-start .hero .btn svg{width:1.28em;height:1.28em;stroke-width:2}
+#s-start #dl{background:linear-gradient(122deg,#85e6ff 1%,#12b8fc 42%,#0078ff)!important;border:1px solid #88dcff9c!important;color:#02152b!important;box-shadow:inset 0 1px #fff5,0 10px 38px #009dff3d!important}
+#s-start .hero .btn.g{background:linear-gradient(#171d26,#0e1219)!important;border:1px solid #d5eaff35!important;color:#f5f8ff}
+#s-start .hero .btn:hover{filter:brightness(1.15)}
+#s-start .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;margin-top:clamp(32px,5.6vh,64px);width:min(100%,575px);background:#0b111cdf;border:1px solid #a4caeb2e;border-radius:18px;overflow:hidden}
+#s-start .stat{display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:center;gap:5px;background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:clamp(16px,2.4vh,28px) clamp(13px,1.55vw,28px)!important}
+#s-start .stat+.stat{border-left:1px solid #93bbe329!important}
+#s-start .stat small{letter-spacing:0;text-transform:none;font:500 14px/1.3 Inter,sans-serif;color:#95a6bc;white-space:nowrap}
+#s-start .stat b{font:900 italic clamp(28px,2.35vw,36px)/1.1 var(--f)!important;color:#eff8ff;letter-spacing:0;white-space:nowrap;margin:0}
+#s-start .ticker{background:#080d15f5;border-color:#96caff22}
+#s-start .ticker div{font-size:15px;color:#8da5be;letter-spacing:.11em}
+#s-start .ticker div span:before{color:#4cc5ff}
+.tour{display:none}
+.scenes .scene:not(#s-start) .bg{background:radial-gradient(ellipse at 79% -20%,#123456 0%,transparent 62%),linear-gradient(140deg,#0a111d,#070a10 72%)!important}
+.scene .card,.scene .q,.scene .cmc,.scene details{background:linear-gradient(130deg,#131e2eeb,#0a111bee)!important;border-color:#8ab7d936!important}
+.scene .card:hover,.scene .q:hover,.scene details[open]{border-color:#69cffe6b!important}
+.scenes .scene h2{-webkit-text-stroke:0;filter:none;background-image:linear-gradient(#fff 25%,#8ad6ff 100%)!important;text-shadow:none}
+#fx{z-index:11;opacity:.42;mix-blend-mode:screen}
+#s-start .shade:before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle at 16% 12%,#8fe6ff99 1px,transparent 2.4px),radial-gradient(circle at 39% 48%,#84daff88 .7px,transparent 2px),radial-gradient(circle at 87% 29%,#b4dfffaa 1px,transparent 2.1px),radial-gradient(circle at 82% 86%,#51caff66 1.8px,transparent 3px),radial-gradient(circle at 28% 72%,#60cdfc88 1px,transparent 2px);background-size:317px 379px,233px 351px,374px 428px,539px 489px,415px 417px;opacity:.68}
+
+
+@media(min-width:901px) and (max-width:1120px){
+ #s-start .in{padding-inline:5vw!important}
+ #s-start .hero .btn{padding-inline:16px}
+ #s-start .stats{width:460px}
+ #s-start .hero .lead{max-width:44vw}
+ .top .tnav button{padding-inline:7px!important}
+}
+@media(max-width:900px){
+ .top .site-brand{width:70px}
+ header.top{height:64px!important;gap:12px!important}
+ header.top .lang{flex-shrink:0}header.top .lang button{min-width:36px;padding:0 7px;height:36px}
+ .scenes .scene .in{top:64px}
+ .scenes #s-start .bg{inset:0!important;mask-image:none}
+ #s-start .in{scrollbar-width:none}
+ #s-start .ticker{display:none}
+ .scenes #s-start .bg{background:radial-gradient(ellipse at 46% -14%,#12253a,transparent 49%),#080b10!important}
+ .scenes #s-start .shade{background:radial-gradient(ellipse at 3% 57%,#0084ff0b,transparent 49%)!important}
+ #s-start .in{bottom:0;padding:0 5.1vw 52px!important}
+ #s-start .hero,.tour{width:min(100%,530px);margin:auto}
+ #s-start .hero{padding:clamp(32px,6.3vh,85px) 0 0;min-height:0;justify-content:flex-start}
+ #s-start .kick{font-size:clamp(22px,6vw,36px)}
+ #s-start .hero h1{font-size:min(21.3vw,132px)!important;margin:5px 0 19px}
+ #s-start .hero .lead,.tour p{max-width:none;font-size:clamp(16px,4.4vw,22px);line-height:1.6}
+ #s-start .hero .row{width:100%;gap:13px;margin-top:clamp(26px,9vw,46px);display:grid;grid-template-columns:1fr}
+ #s-start .hero .btn{width:100%;font-size:clamp(15px,4.2vw,20px)!important;height:clamp(55px,16vw,74px)}
+ #s-start #dl{box-shadow:inset 0 1px #fff5,0 11px 33px #009dff38!important}
+ #s-start .stats{margin-top:clamp(32px,11vw,56px);width:100%;grid-template-columns:1fr .93fr 1.14fr!important}
+ #s-start .stat{padding:clamp(13px,4.1vw,20px) clamp(8px,2.9vw,17px)!important}
+ #s-start .stat small{font-size:clamp(10px,3.05vw,15px)}
+ #s-start .stat b{font-size:clamp(19px,6.0vw,32px)!important}
+ .tour{display:block;padding-top:clamp(68px,21vw,108px)}
+ .tour h2{font:800 italic clamp(32px,8.35vw,52px)/1.16 var(--f)!important;letter-spacing:0;text-transform:none;margin:0 0 .45em}
+ .tour button{margin-top:22px;display:flex;align-items:flex-end;justify-content:space-between;padding:18px 22px;width:100%;aspect-ratio:2.08;border-radius:17px;border:1px solid #83caff42;background:linear-gradient(transparent 25%,#050d1cdd),url(img/redwood-keyart.jpg) center/cover;color:#fff;font:800 italic 25px var(--f)}
+ .top .tnav{border:1px solid #90c6ff20!important;background:#0b121cf7!important;padding:5px 2px!important;bottom:7px}
+ .top .tnav button{padding:8px 3px!important;gap:5px!important}
+ .top .tnav button svg{display:block!important;width:18px;height:18px}
+ .top .tnav button span{font-size:clamp(9px,2.59vw,13px);letter-spacing:0;text-transform:none}
+ .top .tnav .pill::after{inset:auto 4px 0 4px!important}
+}
+@media(max-width:359px){#s-start .stat:last-child{padding-left:6px!important}.top .site-brand{width:56px}}
+@media(prefers-reduced-motion:reduce){#fx{display:none}.scene.on .rv{animation:none!important;opacity:1;transform:none}.scene.on .bg,.ticker div{animation:none!important}}
 </style>
 <aside class="cart-panel" id="cart11" aria-label="Warenkorb" hidden><button type="button" class="close-cart" aria-label="Warenkorb schließen">×</button><h3>Dein Warenkorb</h3><div id="cart11-items"></div><footer><span>Gesamt</span><strong id="cart11-total"></strong></footer><button class="btn w" id="cart11-review">Zur Übersicht</button><p class="hint">Zahlungen sind derzeit gesperrt.</p></aside>
 <section class="shop-review" id="review11" role="dialog" aria-modal="true" aria-labelledby="review11-title" hidden><div><button class="btn g" id="review11-back">← Zurück zum Shop</button><h2 id="review11-title">Dein AREX-Konto</h2><p class="shop-locked">Käufe werden erst nach der Gewerbeanmeldung und Freigabe des Shops möglich. Aktuell sind keine Zahlungen oder kostenpflichtigen Bestellungen möglich.</p><form class="summary-card" id="review11-form"><label for="review11-name">AREX- oder Discord-Spielername</label><input id="review11-name" autocomplete="nickname" minlength="2" maxlength="64" required placeholder="Dein Spielername"><button class="btn w" id="review11-check" type="submit">Konto prüfen & Übersicht anzeigen</button><p role="status" id="review11-status"></p><div id="review11-summary"></div><button type="button" class="payment-disabled" disabled>PayPal · derzeit nicht verfügbar</button></form></div></section><script>{
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const T = {
- de: { loading:'Verbinde …', offline:'Offline', unavailable:'Nicht erreichbar', reachable:'Erreichbar', unknown:'Nicht geprüft', noHistory:'Noch keine Messwerte', noEntries:'Noch keine Ranglisteneinträge', noData:'Keine Live-Daten verfügbar', updated:'Zuletzt aktualisiert', n0:'Start', n1:'Spiel', n3:'Live', n4:'News', n5:'Coins', n6:'FAQ', online:'Server online', players:'Spieler', discord:'Discord beitreten', k0:'Redwood Depot · Saison 1', h0:'Tritt in Redwood Depot gegen andere Spieler an. Spiele Free for All oder kämpfe in der Arena um deinen Rang.', dl:'Launcher herunterladen', st0:'Spieler online', st1:'Server', st1v:'Online', st2:'Launcher', st3:'Modi', scroll:'Tabs oben',
+ de: { loading:'Verbinde …', offline:'Offline', unavailable:'Nicht erreichbar', reachable:'Erreichbar', unknown:'Nicht geprüft', noHistory:'Noch keine Messwerte', noEntries:'Noch keine Ranglisteneinträge', noData:'Keine Live-Daten verfügbar', updated:'Zuletzt aktualisiert', n0:'Start', n1:'Spiel', n3:'Live', n4:'News', n5:'Coins', n6:'FAQ', online:'Server online', players:'Spieler', discord:'Discord beitreten', k0:'Kapitel 1',seasonTitle:'SAISON 1',explore:'Entdecke AREX',exploreLead:'Wie viele Spieler sind gerade online? Sieh dir den Serverstatus und die Spielerzahlen für Redwood Depot an.',toLive:'Zum Live-Status', h0:'Willkommen in Redwood Depot. Hol dir den Launcher, starte ein Free for All oder kämpfe in der Arena um deinen Rang.', dl:'Launcher herunterladen', st0:'Spieler online', st1:'Server', st1v:'Online', st2:'Launcher', st3:'Modi', scroll:'Tabs oben',
   k1:'Das Spiel', g0:'Redwood Depot', g1:'Ein Industriegelände voller Lagerhallen, Container und enger Gassen – rundum eingezäunt, gebaut für schnelle Gefechte auf kurze und mittlere Distanz.', ranked:'RANG', m0:'Jeder gegen jeden. Wer zuerst 30 Gegner ausschaltet, gewinnt.', m1:'Sammle Hype-Punkte für Eliminierungen, Kopfschüsse und Serien – und steig durch die Divisionen.', f0:'Spieler pro Runde', f1:'Waffen: Karabiner, Pistole, Messer', f2:'Emotes mit eigener Musik',
   
   k3:'Live-Tracker', l0:'Was gerade läuft', l1:'Spieler online', demo:'Live-Daten werden geladen.', l2:'Höchstwert heute', l3:'Spieler gleichzeitig', l4:'Matches heute', l5:'Free for All & Arena', l6:'Spielersuche', l7:'Noch keine Messung', l8:'Bestenliste', t0:'Kills', t1:'Siege', t2:'Hype', t3:'Spieler', t4:'Wert', l9:'Serverstatus', sv0:'Spielserver', sv1:'Anmeldung (Discord)', sv2:'Launcher & Updates', ok:'Betriebsbereit', l10:'Noch keine gemessene Verfügbarkeitshistorie.',
@@ -509,7 +557,7 @@ const T = {
   ch:'Kasse', cs0:'1 · Paket', cs1:'2 · Konto', cs2:'3 · Bezahlen', next:'Weiter', back:'Zurück', fn:'Spielername', fe:'E-Mail für die Quittung', agb:'Ich akzeptiere die Nutzungsbedingungen und stimme zu, dass die Coins sofort gutgeschrieben werden.', paywith:'Bezahlen mit', payerr:'Die Zahlung ist noch nicht eingerichtet. Bitte versuche es später erneut.', secure:'Zahlungsabwicklung über PayPal',
   soon:'Der Launcher-Download ist bald verfügbar – tritt unserem Discord bei, um nichts zu verpassen.', coins:'Coins', bonus:'Bonus', popular:'BELIEBT', best:'BESTER WERT', buy:'Kaufen', pack:'Paket', total:'Gesamt', name:'Spielername', mail:'E-Mail', errName:'Bitte gib deinen Spielernamen ein (mind. 2 Zeichen).', errMail:'Bitte gib eine gültige E-Mail-Adresse ein.', errAgb:'Bitte akzeptiere die Nutzungsbedingungen.', incl:'inkl. MwSt.',
   tick:['Free for All', 'Arena', 'Redwood Depot', '10 Spieler', 'Waffen-Skins', 'Emotes mit Musik', 'Battle Pass', 'Kostenlos spielen'] },
- en: { loading:'Connecting …', offline:'Offline', unavailable:'Unavailable', reachable:'Reachable', unknown:'Not checked', noHistory:'No measurements yet', noEntries:'No leaderboard entries yet', noData:'Live data unavailable', updated:'Last updated', n0:'Home', n1:'Game', n3:'Live', n4:'News', n5:'Coins', n6:'FAQ', online:'Servers online', players:'players', discord:'Join Discord', k0:'Redwood Depot · Season 1', h0:'Face other players at Redwood Depot. Play Free for All or compete for your rank in the Arena.', dl:'Download launcher', st0:'Players online', st1:'Servers', st1v:'Online', st2:'Launcher', st3:'Modes', scroll:'Use the tabs',
+ en: { loading:'Connecting …', offline:'Offline', unavailable:'Unavailable', reachable:'Reachable', unknown:'Not checked', noHistory:'No measurements yet', noEntries:'No leaderboard entries yet', noData:'Live data unavailable', updated:'Last updated', n0:'Home', n1:'Game', n3:'Live', n4:'News', n5:'Coins', n6:'FAQ', online:'Servers online', players:'players', discord:'Join Discord', k0:'Chapter 1',seasonTitle:'SEASON 1',explore:'Explore AREX',exploreLead:'Check the server status and see how many players are online at Redwood Depot.',toLive:'View live status', h0:'Welcome to Redwood Depot. Get the launcher, jump into Free for All or climb the ranks in the Arena.', dl:'Download launcher', st0:'Players online', st1:'Server', st1v:'Online', st2:'Launcher', st3:'Modes', scroll:'Use the tabs',
   k1:'The game', g0:'Redwood Depot', g1:'An industrial yard full of warehouses, containers and tight alleys – fenced in all around, built for fast fights at short and mid range.', ranked:'RANKED', m0:'Everyone against everyone. First to 30 eliminations wins.', m1:'Earn hype points for eliminations, headshots and streaks – and climb the divisions.', f0:'players per match', f1:'weapons: carbine, pistol, knife', f2:'emotes with their own music',
   
   k3:'Live tracker', l0:'Happening now', l1:'Players online', demo:'Loading live data.', l2:'Today’s peak', l3:'concurrent players', l4:'Matches today', l5:'Free for All & Arena', l6:'Matchmaking', l7:'Not measured yet', l8:'Leaderboard', t0:'Kills', t1:'Wins', t2:'Hype', t3:'Player', t4:'Score', l9:'Server status', sv0:'Game servers', sv1:'Sign-in (Discord)', sv2:'Launcher & updates', ok:'Operational', l10:'No measured uptime history yet.',
@@ -550,6 +598,7 @@ function go(name, fromHash) { const i = ORDER.indexOf(name); if (i < 0 || i === 
   setTimeout(() => { old.classList.remove('on', 'leave'); activate(name, i, back, 220); }, 500);
   setTimeout(() => { c.classList.remove('run'); busy = false; if (queued) { const q = queued; queued = null; go(q); } }, 1060); }
 addEventListener('resize', pill);
+$('#exploreLive').onclick=()=>go('live');
 // Szenenbilder vorab dekodieren – kein Nachladen beim Wechsel
 
 $$('#nav button').forEach(b => b.onclick = () => go(b.dataset.s));
@@ -560,7 +609,7 @@ function applyLang() { document.documentElement.lang = L; $$('[data-t]').forEach
   const tk = t('tick'); $('#tick').innerHTML = [...tk, ...tk, ...tk, ...tk].map(x => `<span>${esc(x)}</span>`).join('');
   $('#faq').innerHTML = FAQ[L].map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
   $('#packs').innerHTML = PACKS.map(([c, b, p, tag], i) => `<button class="card pk tilt ${tag === 'best' ? 'best' : ''}" data-p="${i}"><i class="sheen"></i>${tag ? `<span class="pop">${t(tag)}</span>` : ''}<span class="coin"><i>A</i><i></i><i></i></span><b>${fmt(c + b)}</b><span class="bon">${b ? '+' + fmt(b) + ' ' + t('bonus') : t('coins')}</span><span class="pr"><span>${eur(p)}</span><span class="btn w sm" style="height:36px;padding:0 14px;font-size:15px">${t('buy')}</span></span></button>`).join('');
-  $$('#packs .pk').forEach(b => b.onclick = () => openCo(+b.dataset.p)); bindTilt(); renderLive(); try { localStorage.setItem('arexLang', L); } catch (e) { } }
+  $$('#packs .pk').forEach(b => b.onclick = () => openCo(+b.dataset.p)); bindTilt(); renderLive(); pill(); try { localStorage.setItem('arexLang', L); } catch (e) { } }
 $$('.lang button').forEach(b => b.onclick = () => { L = b.dataset.l; applyLang(); });
 // ---------- Galerie
 /* Galerie entfällt (Bereich „Spiel“ entfernt) */
@@ -651,13 +700,13 @@ $('#cox').onclick = closeCo; $('#co').onclick = e => { if (e.target.id === 'co')
 function bindTilt() { $$('.tilt').forEach(el => { if (el._b) return; el._b = 1; let pending = 0, px = 0, py = 0; el.addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (pending) return; pending = requestAnimationFrame(() => { pending = 0; const r = el.getBoundingClientRect(), x = (px - r.left) / r.width, y = (py - r.top) / r.height; el.style.transform = `perspective(900px) rotateY(${(x - .5) * 8}deg) rotateX(${(.5 - y) * 8}deg)`; el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%'); }); }, { passive: true }); el.addEventListener('pointerleave', () => { if (pending) cancelAnimationFrame(pending); pending = 0; el.style.transform = ''; }); }); }
 const glow = $('#glow'); let gx = innerWidth / 2, gy = innerHeight / 2, gp = 0; glow.style.transform = `translate3d(${gx}px,${gy}px,0)`; addEventListener('pointermove', e => { gx = e.clientX; gy = e.clientY; if (gp) return; gp = requestAnimationFrame(() => { gp = 0; glow.style.transform = `translate3d(${gx}px,${gy}px,0)`; }); }, { passive: true });
 // ---------- Hintergrund: Partikel in drei Tiefenebenen, Funken und verästelte Blitze (Canvas, monochrom)
-{ const c = $('#fx'), g = c.getContext('2d'); let W = 0, H = 0, DP = 1, flashGradient; const red = false;   /* bewusst immer animiert (auch bei deaktivierten System-Animationen) */
+{ const c = $('#fx'), g = c.getContext('2d'); let W = 0, H = 0, DP = 1, flashGradient; const red = RED;
   const rs = () => { DP = Math.min(1.5, devicePixelRatio || 1); W = c.width = Math.round(innerWidth * DP); H = c.height = Math.round(innerHeight * DP); c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px'; flashGradient = g.createRadialGradient(W * .5, 0, 0, W * .5, 0, Math.max(W, H)); flashGradient.addColorStop(0, 'rgba(235,240,255,.55)'); flashGradient.addColorStop(1, 'rgba(255,255,255,0)'); }; rs(); addEventListener('resize', rs);
   let mx = .5, my = .5, tmx = .5, tmy = .5; addEventListener('pointermove', e => { tmx = e.clientX / innerWidth; tmy = e.clientY / innerHeight; if (TR.length < 70 && R() < .6) TR.push({ x: e.clientX * DP + (R() - .5) * 6 * DP, y: e.clientY * DP + (R() - .5) * 6 * DP, t: 0, life: .5 + R() * .5 }); }, { passive: true });
   const R = Math.random, P = [], SP = [], BOLTS = [], RINGS = [], TR = []; let flash = 0, nextBolt = 1.8 + R() * 2.5, last = performance.now(), T0 = 0;
   for (let i = 0; i < 170; i++) { const z = R(); P.push({ x: R(), y: R(), z, v: .004 + z * .016, s: R() * 6.28, r: z < .82 ? .5 + z * 1.6 : 2.4 + R() * 4.5, a: z < .82 ? .12 + z * .45 : .05 + R() * .08, tw: .5 + R() * 2 }); }
   /* Leuchtpunkt vorrendern (Glow ohne teures shadowBlur je Partikel) */
-  const dot = document.createElement('canvas'); dot.width = dot.height = 64; { const d = dot.getContext('2d'), gr = d.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.18, 'rgba(255,255,255,.55)'); gr.addColorStop(.5, 'rgba(220,225,235,.12)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); d.fillStyle = gr; d.fillRect(0, 0, 64, 64); }
+  const dot = document.createElement('canvas'); dot.width = dot.height = 64; { const d = dot.getContext('2d'), gr = d.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.18, 'rgba(112,211,255,.85)'); gr.addColorStop(.5, 'rgba(63,185,255,.2)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); d.fillStyle = gr; d.fillRect(0, 0, 64, 64); }
   /* Same light fields, cached as premultiplied sprites instead of rebuilding full-screen gradients every frame. */
   const hazeBase = document.createElement('canvas'), hazeFlash = document.createElement('canvas'), haze = document.createElement('canvas'), beam = document.createElement('canvas');
   for (const canvas of [hazeBase, hazeFlash, haze]) canvas.width = canvas.height = 512;
@@ -696,10 +745,10 @@ const glow = $('#glow'); let gx = innerWidth / 2, gy = innerHeight / 2, gp = 0; 
       for (const [w, a, col] of [[14, .07, '200,215,255'], [6, .2, '230,236,255'], [1.7, 1, '255,255,255']]) { g.globalAlpha = a * fl; g.strokeStyle = `rgb(${col})`; g.beginPath(); for (const [x1, y1, x2, y2, bw] of b.s) { g.lineWidth = bw * w; g.moveTo(x1, y1); g.lineTo(x2, y2); } g.stroke(); }
       const gr = g.createRadialGradient(b.x, b.y, 0, b.x, b.y, 160 * DP); gr.addColorStop(0, `rgba(255,255,255,${.35 * fl})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.globalAlpha = 1; g.fillStyle = gr; g.fillRect(b.x - 160 * DP, b.y - 160 * DP, 320 * DP, 320 * DP); }
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; requestAnimationFrame(frame); }
-  requestAnimationFrame(frame);
+  if(!RED) requestAnimationFrame(frame);
   /* Blitz auch beim Seitenwechsel – unterstreicht den Übergang */
-  $$('#nav button').forEach(b => b.addEventListener('click', () => { if (BOLTS.length < 3) { bolt(true); setTimeout(() => bolt(), 110); } }));
-  setTimeout(() => bolt(true), 900);   /* Eröffnungsblitz */
+  $$('#nav button').forEach(b => b.addEventListener('click', () => { if (!RED && BOLTS.length < 3) { bolt(true); setTimeout(() => bolt(), 110); } }));
+  if (!RED) setTimeout(() => bolt(true), 900);   /* Eröffnungsblitz */
 }
 // Kein Markieren/Kopieren von Inhalten (außer in Eingabefeldern)
 addEventListener('selectstart', e => { if (!e.target.closest || !e.target.closest('input,textarea')) e.preventDefault(); });
