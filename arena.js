@@ -30,6 +30,25 @@ function ranks(){
  }
 }
 for(const [key,title] of Object.entries(choices)){const b=button(title,()=>{metric=key;ranks()});b.dataset.metric=key;$('#filters').append(b)}
+function communityProfile(entry,name){
+ const avatar=el('span','initial',Array.from(name)[0].toUpperCase());
+ avatar.setAttribute('aria-hidden','true');
+ const match=/^https:\/\/cdn\.discordapp\.com\/avatars\/(\d{16,22})\/(?:a_)?[a-f0-9]{32}\.(?:png|webp|gif|jpe?g)(?:\?size=\d+)?$/i.exec(entry.avatar||'');
+ const profile=el(match?'a':'span','profile');
+ profile.append(avatar,el('strong','',name));
+ if(match){
+  profile.href='https://discord.com/users/'+match[1];
+  profile.target='_blank';profile.rel='noopener noreferrer';
+  profile.title='View '+name+' on Discord';
+  profile.setAttribute('aria-label',profile.title+' (opens in a new tab)');
+  const image=el('img');image.alt='';image.referrerPolicy='no-referrer';image.decoding='async';
+  image.onload=()=>avatar.replaceChildren(image);
+  image.src=entry.avatar;
+  const logo=$('#authorize svg').cloneNode(true);
+  logo.setAttribute('aria-hidden','true');profile.append(logo);
+ }
+ return profile
+}
 async function loadTab(refresh=false){
  const route={news:['news','#posts'],community:['site/comments','#comments'],leaderboard:['public/stats','#rank']}[current];
  if(!route)return;
@@ -43,9 +62,8 @@ async function loadTab(refresh=false){
   if(!items.length)frag.append(el('div','empty',news?'No announcements yet. Check back soon.':'There are no public comments yet.'));
   for(const entry of items){
    const card=el('article'),by=el('div','by'),name=news?'ZEVO':entry.name||'Player';
-   if(news){const img=el('img');img.src='img/zevo.jpeg';img.alt='';by.append(img)}
-   else by.append(el('span','initial',Array.from(name)[0].toUpperCase()));
-   by.append(el('strong','',name));
+   if(news){const img=el('img');img.src='img/zevo.jpeg';img.alt='';by.append(img,el('strong','',name))}
+   else by.append(communityProfile(entry,name));
    if(!news&&entry.stars)by.append(el('small','','★'.repeat(Math.max(0,Math.min(5,entry.stars)))));
    by.append(el('time','',date(news?entry.t:entry.at)));card.append(by);
    if(news){
@@ -72,8 +90,15 @@ function route(){
 addEventListener('hashchange',route);route();
 setInterval(()=>{if(!document.hidden&&current==='news')loadTab(true)},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadTab(true)});
-$('.cosmos').append(el('b'));
-for(let i=0;i<6;i++){const m=el('i');m.style.cssText='left:'+(38+i*17)+'%;top:'+(i*29%80)+'%;animation-delay:-'+i*1.5+'s';$('.cosmos').append(m)}
+// Trigger below-the-fold entrances on first view only.
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   entry.target.classList.add('arrived');observer.unobserve(entry.target)
+  }
+ });
+ for(const node of all('.steps article,.steps details,.section-title'))observer.observe(node);
+}
 const packs=[[1000,0,499],[2800,300,1299],[5000,800,1999],[13500,3500,4999]];
 let amounts=[0,0,0,0],player='';
 function coin(i){const c=el('div','coin t'+(i+1));c.setAttribute('aria-hidden','true');return c}
