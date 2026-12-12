@@ -150,3 +150,16 @@ html.still #motion:before{height:0;width:0;border:5px solid transparent;border-l
 /* Leave the sticky navigation clear of direct section links. */
 main section{scroll-margin-top:calc(var(--h) + 1px)}
 .copy p,.platform,.kicker{text-shadow:0 1px 5px #031126,0 0 9px #031126}
+
+.cosmos{--period:1;contain:strict;overflow:hidden;inset:-12px;width:auto;height:auto;transition:transform .65s ease-out}
+.cosmos i,.cosmos b{display:block;position:absolute;pointer-events:none}
+.cosmos i{background:radial-gradient(circle,#fff 15%,#d7efff68 40%,transparent 70%);animation:drift linear infinite}
+.cosmos .mist{background:radial-gradient(circle,#eefaff9e,#c7e9ff30 35%,transparent 70%)}
+@keyframes drift{0%{transform:translate3d(0,0,0);opacity:0}18%,68%{opacity:.94}43%,87%{opacity:.26}100%{transform:translate3d(var(--dx),-100px,0);opacity:0}}
+.cosmos .meteor{left:-160px;height:2px;transform-origin:right center;background:linear-gradient(90deg,transparent,#a4d5ff60 75%,white);animation:glide linear infinite}
+.meteor:after{content:"";position:absolute;right:-1px;top:-1px;width:4px;height:4px;border-radius:100%;background:white;box-shadow:0 0 7px 2px #a5daff}
+@keyframes glide{from{transform:translate3d(0,0,0) rotate(17deg)}to{transform:translate3d(calc(100vw + 360px),calc(30.57vw + 110px),0) rotate(17deg)}}
+.cosmos.inactive>*{animation-play-state:paused}
+@media(min-width:1900px){.cosmos{--period:1.42}}
+@media(max-width:940px){.cosmos{--period:.73}.cosmos i:nth-child(n+81),.cosmos b:last-child{display:none}}
+@media(max-width:540px){.cosmos{--period:.59}.cosmos i:nth-child(n+47),.cosmos b:nth-last-child(2){display:none}}
