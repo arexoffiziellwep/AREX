@@ -330,13 +330,13 @@ body{background:radial-gradient(120% 90% at 50% 0%,#16171b 0%,#08080a 55%,#03030
 @media (max-width:520px){.row .btn{font-size:15px!important;letter-spacing:.05em!important;padding-left:14px!important;padding-right:14px!important}}
 h2{font-size:clamp(48px,6.9vw,100px)!important;letter-spacing:.012em!important;background:linear-gradient(180deg,#ffffff 0%,#f4f5f8 40%,#b9bbc2 52%,#e6e7ec 62%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:2.2px #eef0f4;filter:drop-shadow(0 6px 22px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(255,255,255,.08))}
 h4{font-weight:800!important}
-</style></head><body>
+</style><link rel="icon" href="img/arex-game-11.png" type="image/png"></head><body>
 <div id="intro"><svg viewBox="0 0 520 170"><text x="50%" y="140" text-anchor="middle">AREX</text></svg><div class="bar"><i></i></div></div>
 <canvas id="fx"></canvas><div class="grain"></div><div class="glow" id="glow"></div><div class="cur" id="cur" aria-hidden="true"><div class="cp c1"></div><div class="cp c2"></div><div class="cp c3"><span class="lb" id="curl"></span></div></div>
 
 
 
-<header class="top"><span class="logo"><i></i>AREX</span><nav id="nav" class="tnav"><i class="pill" id="pill"></i>
+<header class="top"><span class="logo"><img class="site-brand" src="img/arex-wordmark.svg" alt="AREX"></span><nav id="nav" class="tnav"><i class="pill" id="pill"></i>
  <button data-s="start"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="n0">Start</span></button>
  <button data-s="live"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 4-7 5 6"/><path d="M3 21h18"/></svg><span data-t="n3">Live</span></button>
  <button data-s="board"><svg viewBox="0 0 24 24"><path d="M7 21h10M12 17v4M6 4h12v5a6 6 0 0 1-12 0zM6 6H3a3 3 0 0 0 3 4M18 6h3a3 3 0 0 1-3 4"/></svg><span data-t="n2">Leaderboard</span></button>
@@ -353,9 +353,9 @@ h4{font-weight:800!important}
 <main class="scenes" id="scenes">
  <!-- 1 Start -->
  <section class="scene" id="s-start"><div class="bg"></div><div class="shade"></div><div class="in"><div class="hero">
-  <span class="kick rv" data-t="k0">Ego-Shooter · Jetzt online</span>
-  <div class="big" aria-label="AREX"><span style="--i:0">A</span><span style="--i:1">R</span><span style="--i:2">E</span><span style="--i:3">X</span></div>
-  <p class="lead rv" style="--d:3" data-t="h0">Zehn Spieler. Eine Karte. Keine zweite Chance. Präzises Gunplay, schnelle Respawns und ein Sieger – im Free for All und in der Arena.</p>
+  <span class="kick rv" data-t="k0">Redwood Depot · Saison 1</span>
+  <h1><img src="img/arex-wordmark.svg" alt="AREX"></h1>
+  <p class="lead rv" style="--d:3" data-t="h0">Tritt in Redwood Depot gegen andere Spieler an. Spiele Free for All oder kämpfe in der Arena um deinen Rang.</p>
   <div class="row rv" style="--d:4"><button class="btn w cta-static" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-t="dl">Launcher herunterladen</span></button>
    <a class="btn g cta-static" href="https://discord.gg/fwahJWQkXR" target="_blank" rel="noopener"><span data-t="discord">Discord beitreten</span></a></div>
   <div class="stats rv" style="--d:5"><div class="stat"><small data-t="st0">Spieler online</small><b id="s0">—</b></div><div class="stat"><small data-t="st1">Server</small><b id="serverState">—</b></div><div class="stat"><small data-t="st3">Modi</small><b>FFA · Arena</b></div></div>
@@ -379,7 +379,7 @@ h4{font-weight:800!important}
 </div></section> <!-- 6 Coins -->
  <section class="scene" id="s-coins"><div class="bg"></div><div class="shade"></div><div class="in">
   <span class="kick rv" data-t="k5">AREX Coins</span><h2 class="rv" style="--d:1" data-t="c0">Coins aufladen</h2><p class="lead rv" style="--d:2" data-t="c1">Mit AREX Coins kaufst du Outfits, Waffen-Skins, Emotes und den Battle Pass im Item-Shop. Die Coins landen direkt in deinem Konto.</p>
-  <div class="packs rv" style="--d:3" id="packs"></div>
+  <p class="shop-locked">Käufe sind erst nach der Gewerbeanmeldung und Freigabe des Shops möglich. Zahlungen sind derzeit gesperrt.</p><div class="packs rv" style="--d:3" id="packs"></div>
   <div class="trust rv" style="--d:4"><span><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span data-t="tr0">Sichere Zahlung mit PayPal</span></span><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><span data-t="tr1">Sofort im Konto</span></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="tr2">Support über Discord</span></span></div></div></section>
 
  <!-- 6 Community -->
@@ -387,12 +387,7 @@ h4{font-weight:800!important}
   <div class="cmh"><div><span class="kick rv" data-t="k7">Community</span><h2 class="rv" style="--d:1" data-t="cm0">Deine Meinung zählt</h2></div>
    <div class="cmr rv" style="--d:2" id="cmRate"></div></div>
   <div class="cm"><div class="cml rv" style="--d:3">
-    <div class="card cmf" id="cmForm"><div class="seg" id="cmSeg"><i></i><button data-k="feedback" class="on" data-t="cm1">Feedback</button><button data-k="idea" data-t="cm2">Idee für das Spiel</button></div>
-     <div class="cms" id="cmStars"><span data-t="cm3">Deine Bewertung</span><div class="stp" id="cmPick"><button data-n="1" aria-label="1 Sterne"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></button><button data-n="2" aria-label="2 Sterne"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></button><button data-n="3" aria-label="3 Sterne"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></button><button data-n="4" aria-label="4 Sterne"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></button><button data-n="5" aria-label="5 Sterne"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></button></div></div>
-     <label class="cmt"><textarea id="cmText" maxlength="600" rows="5"></textarea><em id="cmCnt">0 / 600</em></label>
-     <div class="cmb"><span class="who" id="cmWho"></span><button class="btn w sm" id="cmSend"><span data-t="cm4">Veröffentlichen</span></button></div><p class="hint" id="cmHint"></p>
-     <div class="lock" id="cmLock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b data-t="cm5">Mit Discord anmelden</b><span data-t="cm6">Dein AREX-Konto ist dein Discord-Konto – genau wie im Spiel.</span><button class="btn w sm dclog"><span data-t="login">Anmelden</span></button></div></div></div>
-   <div class="cmfeed rv" style="--d:4"><div class="cmtop" id="cmTop"></div><h4 class="cmsub" data-t="cm7">Weitere Beiträge</h4><div class="cmlist" id="cmList"></div></div></div>
+    <div class="feedback-via-launcher"><h3>Deine Meinung zählt.</h3><p>Schreibe dein Feedback oder deine Verbesserungsvorschläge im AREX Launcher. Hier siehst du die veröffentlichten Beiträge und Bewertungen der Community.</p></div></div>    <div class="cmfeed rv" style="--d:4"><div class="cmtop" id="cmTop"></div><h4 class="cmsub" data-t="cm7">Weitere Beiträge</h4><div class="cmlist" id="cmList"></div></div></div>
  </div></section>
  <!-- 7 FAQ -->
  <section class="scene" id="s-faq"><div class="bg"></div><div class="shade" style="background:rgba(5,5,6,.9)"></div><div class="in">
@@ -416,24 +411,109 @@ h4{font-weight:800!important}
 </div></div>
 <div id="toast" role="status"></div>
 
-<script>
-{
+
+<style id="arex-redwood">.top .site-brand{width:clamp(72px,7vw,114px);height:auto;display:block}
+header.top{background:linear-gradient(90deg,#151b24f7,#0b121bf5)!important;border-bottom:1px solid #63819738!important}
+.tnav button{color:#aab8c7}.tnav button.on{color:#eff9ff}
+.scenes #s-start .bg{inset:0!important;background:#0b141f url("img/redwood-keyart.jpg") 69% center/cover no-repeat!important;opacity:1!important;filter:none!important}
+.scenes #s-start .shade{inset:0;background:linear-gradient(90deg,#0b111bf7 0%,#101924eb 19%,#0d1829b0 42%,#0a13272b 72%),linear-gradient(0deg,#0a1422d9,transparent 44%)!important}
+#s-start .in{max-width:none!important;padding-inline:clamp(26px,6.8vw,138px)!important}
+#s-start .hero{justify-content:center;align-items:flex-start;max-width:780px;padding:0;gap:0}
+#s-start .hero h1{width:min(41vw,585px);font-size:0!important;line-height:1!important;margin:clamp(16px,2.4vh,30px) 0}
+#s-start .hero h1{background:none!important;box-shadow:none!important;filter:none!important;text-shadow:none!important} @media(max-width:900px){header.top #acct .dclog{display:inline-flex!important;align-items:center;justify-content:center;min-width:0!important;padding:8px 10px!important;gap:5px!important}header.top #acct .dclog svg{width:15px;height:15px}header.top #acct .dclog span{font-size:11px}header.top #acct{margin:0!important}}
+@media(max-width:420px){header.top #acct .dclog{position:relative;width:38px!important;height:38px!important;padding:0!important}header.top #acct .dclog svg{width:18px;height:18px}header.top #acct .dclog span{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}header.top .me>span{display:none}}
+#s-start .hero h1 img{display:block;width:100%;height:auto}
+#s-start .kick{font:750 clamp(10px,.87vw,16px)/1.4 Inter,sans-serif;letter-spacing:.18em;color:#9adaff}
+#s-start .kick::before{background:#63c9fa!important}
+#s-start .hero .lead{max-width:510px;color:#dee7ed;font:500 clamp(15px,1.3vw,21px)/1.65 Inter,sans-serif}
+#s-start .hero .row{gap:10px;margin-top:clamp(20px,3vh,36px)}
+#s-start .hero .btn{display:flex;align-items:center;justify-content:center;gap:11px;border-radius:8px;min-height:53px;padding:13px 23px;font:720 15px/1.2 Inter,sans-serif;letter-spacing:0;text-transform:none;font-style:normal}
+#s-start #dl{background:linear-gradient(112deg,#88e7ff,#49c1fa 46%,#2399e9)!important;border:1px solid #c1eaff86!important;color:#071c2a!important;box-shadow:0 4px 20px #02122055!important}
+#s-start .hero .btn.g{background:#17222df0!important;border:1px solid #a6c5dc47!important;color:#eef6fa}
+#s-start .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;margin-top:clamp(26px,4.2vh,52px);width:min(100%,510px);background:#121c27de;border:1px solid #a4c4db3b;border-radius:10px;overflow:hidden}
+#s-start .stat{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:14px 18px!important}
+#s-start .stat+.stat{border-left:1px solid #a1bbce33!important}
+#s-start .stat small{letter-spacing:.065em;color:#a8bed0}
+#s-start .stat b{font-size:clamp(23px,2.1vw,36px)!important;color:#f0f8ff}#s-start .scroll-hint{display:none}
+.scenes .scene:not(#s-start) .bg{background:radial-gradient(ellipse at 82% 0%,#203245 0%,transparent 57%),linear-gradient(125deg,#181e26,#0c131d 72%)!important}
+.scene .card,.scene .q,.scene .cmc{background:linear-gradient(130deg,#232c36ee,#141d28e8)!important;border-color:#809aaf36!important}
+.scene .card:hover,.scene .q:hover{border-color:#86c2e85c!important}
+@media(max-width:760px){
+ #s-start .in{padding:22px max(20px,5.5vw) 50px!important}
+ #s-start .hero{min-height:100%;height:auto;justify-content:center;max-width:520px;margin-inline:auto}
+ #s-start .hero h1{width:min(72vw,330px);margin:16px 0 18px}
+ .scenes #s-start .bg{background-position:66% top!important}
+ .scenes #s-start .shade{background:linear-gradient(145deg,#09121bd9,#101b26b8 45%,#0c1520fa 80%)!important}
+ #s-start .hero .lead{font-size:16px;line-height:1.55}
+ #s-start .hero .row{width:100%;gap:8px;margin-top:20px;display:grid;grid-template-columns:1fr}
+ #s-start .hero .btn{width:100%;min-height:48px}
+ #s-start .stats{margin-top:22px;width:100%}#s-start .stat{padding:12px 9px!important}#s-start .stat small{font-size:9px}
+ .top .site-brand{width:61px}
+}</style><style id="arex11">
+:root{--bg:#060d16;--ln:#53728d35;--ln2:#7398b55e;--card:#12233785;--ink:#eef7ff;--g1:#d2e6f4;--g2:#a0b7cc;--g3:#7691a9}
+body{background:#060d16}
+.scenes .scene .bg{background-image:none!important;background:radial-gradient(ellipse at 82% 20%,#123557aa,transparent 58%),linear-gradient(135deg,#0d1a29,#060d16 65%)!important}
+.scenes .scene .shade{background:linear-gradient(110deg,#050b1380,#07132130)!important}
+header{background:#0b1524e8!important;border-color:#41617b5c}
+.logo,.scene h1,.scene h2{filter:none;text-shadow:0 2px 3px #0005}
+.scene h1,.scene h2{background-image:linear-gradient(135deg,#f3fbff 12%,#87d9ff 94%)!important}
+.btn.w{background:linear-gradient(120deg,#7ce8ff,#1bb5ff 55%,#086ce9);color:#061529;border-color:#8fddff;box-shadow:0 6px 26px #038ce722}
+.btn.g{background:#15243599;border-color:#7192ac55}
+.card,.stat,.pack,.cmc,.cmr,.q{background:linear-gradient(135deg,#17283d9e,#0b1725b8)!important;border-color:#709bb644!important;box-shadow:0 12px 30px #02070c22}
+.cmc{overflow:visible}
+.cmc:hover{border-color:#72c5fa88!important}
+.scene .in{max-width:1450px}
+.feedback-via-launcher{border:1px solid #67b9ee45;background:#12273d99;border-radius:20px;padding:24px;color:#c4d9ea;line-height:1.75}
+.feedback-via-launcher h3{font:800 italic 29px 'Barlow Condensed',Impact,sans-serif;color:#f0f8ff;margin:0 0 14px}
+.shop-locked{padding:18px 22px;margin:22px 0;border:1px solid #d6a95780;border-radius:14px;background:#a5701512;color:#f5dc9c;font:500 14px/1.65 Inter,sans-serif}
+.cart-toggle{margin-left:12px;padding:11px 15px;border-radius:10px;border:1px solid #6ab6eb6b;background:#142e46;color:#d9f0ff;cursor:pointer;white-space:nowrap}
+.cart-panel{position:fixed;z-index:300;left:22px;top:93px;width:min(385px,calc(100vw - 32px));max-height:calc(100vh - 120px);overflow:auto;padding:23px;border:1px solid #5b8db370;border-radius:20px;background:#0d1c2cf5;box-shadow:0 20px 70px #0008}
+.cart-panel[hidden],.shop-review[hidden]{display:none}
+.cart-panel h3{font:800 italic 32px 'Barlow Condensed',Impact,sans-serif;margin:0 0 20px}
+.cart-row{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #7192ac30;padding:17px 0}
+.cart-row b{display:block;color:#f0f8ff;font-size:15px}
+.cart-row small{color:#9bbbd4}
+.cart-row input{width:53px;padding:8px;color:#e5f4ff;background:#18344c;border:1px solid #66869d;border-radius:7px}
+.cart-panel footer{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.cart-panel .btn{width:100%;margin-top:12px}
+.cart-panel .close-cart{float:right;border:0;background:transparent;color:#bad7eb;font-size:22px;cursor:pointer}
+.shop-review{position:fixed;inset:0;z-index:350;overflow:auto;background:radial-gradient(ellipse at 75% 15%,#103255,#07111e 65%);padding:70px 20px}
+.shop-review>div{max-width:760px;margin:0 auto}
+.shop-review h2{font:900 italic clamp(40px,7vw,72px)/1.1 'Barlow Condensed',Impact,sans-serif;margin:40px 0 22px}
+.shop-review .summary-card{background:#13263b99;border:1px solid #76acd14a;border-radius:20px;padding:30px}
+.shop-review label{display:block;color:#a6c1d9;font-size:13px;margin:22px 0 9px}
+.shop-review input{width:100%;padding:16px;border:1px solid #60839e80;background:#0b1928;border-radius:10px;color:#f0f7ff;font:15px Inter,sans-serif}
+.shop-review .btn{margin-top:22px}
+.shop-review [role=status]{color:#e5c494;line-height:1.6;margin:18px 0}
+.shop-review .payment-disabled{width:100%;font-size:19px;border:1px solid #6295bd60;border-radius:12px;padding:18px;background:#223344;color:#819ab0;cursor:not-allowed;margin-top:24px}
+@media(max-width:900px){.cart-panel{left:16px;top:88px}.scene .in{padding-left:22px!important;padding-right:22px!important}.cart-toggle{font-size:12px;padding:10px}.hero h1{font-size:clamp(74px,18vw,135px)!important;line-height:1.12!important}.scene h2{font-size:clamp(38px,9vw,67px)!important}.packs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}.stat{padding:14px!important;min-width:0}.stat b{font-size:clamp(22px,6vw,36px)!important}.scene .in>*{max-width:100%}.scene .lead{font-size:16px;line-height:1.7}.cmgrid{display:block}.cml{margin-bottom:20px}.shop-review{padding:32px 18px}.shop-review .summary-card{padding:22px}}
+@media(max-width:480px){.packs{grid-template-columns:1fr!important}.pack{padding:23px!important}.trust{gap:12px!important;flex-wrap:wrap}.hero .cta{display:flex;flex-direction:column;align-items:stretch}.hero .cta .btn{width:100%;justify-content:center}.cart-toggle{margin-left:4px}header{padding-inline:12px!important}}
+
+.scene.on .big span{animation:let .5s var(--ease) forwards!important;animation-delay:calc(var(--i) * 30ms + 60ms)!important}
+.scene.on .rv{animation-duration:.42s!important;animation-delay:calc(var(--d,0)*35ms + 60ms)!important}
+.scene.on .bg{animation-duration:.7s!important}
+.hero .big span{background-image:linear-gradient(180deg,#f6fcff 25%,#a7d5f1 100%)!important;filter:none!important}
+#s-coins .trust{display:none!important}
+@media(min-width:901px){.hero .lead,.hero>p{max-width:660px}.hero .big{font-size:clamp(110px,17vw,265px);line-height:1!important}}
+</style>
+<aside class="cart-panel" id="cart11" aria-label="Warenkorb" hidden><button type="button" class="close-cart" aria-label="Warenkorb schließen">×</button><h3>Dein Warenkorb</h3><div id="cart11-items"></div><footer><span>Gesamt</span><strong id="cart11-total"></strong></footer><button class="btn w" id="cart11-review">Zur Übersicht</button><p class="hint">Zahlungen sind derzeit gesperrt.</p></aside>
+<section class="shop-review" id="review11" role="dialog" aria-modal="true" aria-labelledby="review11-title" hidden><div><button class="btn g" id="review11-back">← Zurück zum Shop</button><h2 id="review11-title">Dein AREX-Konto</h2><p class="shop-locked">Käufe werden erst nach der Gewerbeanmeldung und Freigabe des Shops möglich. Aktuell sind keine Zahlungen oder kostenpflichtigen Bestellungen möglich.</p><form class="summary-card" id="review11-form"><label for="review11-name">AREX- oder Discord-Spielername</label><input id="review11-name" autocomplete="nickname" minlength="2" maxlength="64" required placeholder="Dein Spielername"><button class="btn w" id="review11-check" type="submit">Konto prüfen & Übersicht anzeigen</button><p role="status" id="review11-status"></p><div id="review11-summary"></div><button type="button" class="payment-disabled" disabled>PayPal · derzeit nicht verfügbar</button></form></div></section><script>{
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const T = {
- de: { loading:'Verbinde …', offline:'Offline', unavailable:'Nicht erreichbar', reachable:'Erreichbar', unknown:'Nicht geprüft', noHistory:'Noch keine Messwerte', noEntries:'Noch keine Ranglisteneinträge', noData:'Keine Live-Daten verfügbar', updated:'Zuletzt aktualisiert', n0:'Start', n1:'Spiel', n3:'Live', n4:'News', n5:'Coins', n6:'FAQ', online:'Server online', players:'Spieler', discord:'Discord beitreten', k0:'Ego-Shooter · Jetzt online', h0:'Zehn Spieler. Eine Karte. Keine zweite Chance. Präzises Gunplay, schnelle Respawns und ein Sieger – im Free for All und in der Arena.', dl:'Launcher herunterladen', st0:'Spieler online', st1:'Server', st1v:'Online', st2:'Launcher', st3:'Modi', scroll:'Tabs oben',
+ de: { loading:'Verbinde …', offline:'Offline', unavailable:'Nicht erreichbar', reachable:'Erreichbar', unknown:'Nicht geprüft', noHistory:'Noch keine Messwerte', noEntries:'Noch keine Ranglisteneinträge', noData:'Keine Live-Daten verfügbar', updated:'Zuletzt aktualisiert', n0:'Start', n1:'Spiel', n3:'Live', n4:'News', n5:'Coins', n6:'FAQ', online:'Server online', players:'Spieler', discord:'Discord beitreten', k0:'Redwood Depot · Saison 1', h0:'Tritt in Redwood Depot gegen andere Spieler an. Spiele Free for All oder kämpfe in der Arena um deinen Rang.', dl:'Launcher herunterladen', st0:'Spieler online', st1:'Server', st1v:'Online', st2:'Launcher', st3:'Modi', scroll:'Tabs oben',
   k1:'Das Spiel', g0:'Redwood Depot', g1:'Ein Industriegelände voller Lagerhallen, Container und enger Gassen – rundum eingezäunt, gebaut für schnelle Gefechte auf kurze und mittlere Distanz.', ranked:'RANG', m0:'Jeder gegen jeden. Wer zuerst 30 Gegner ausschaltet, gewinnt.', m1:'Sammle Hype-Punkte für Eliminierungen, Kopfschüsse und Serien – und steig durch die Divisionen.', f0:'Spieler pro Runde', f1:'Waffen: Karabiner, Pistole, Messer', f2:'Emotes mit eigener Musik',
   
   k3:'Live-Tracker', l0:'Was gerade läuft', l1:'Spieler online', demo:'Live-Daten werden geladen.', l2:'Höchstwert heute', l3:'Spieler gleichzeitig', l4:'Matches heute', l5:'Free for All & Arena', l6:'Spielersuche', l7:'Noch keine Messung', l8:'Bestenliste', t0:'Kills', t1:'Siege', t2:'Hype', t3:'Spieler', t4:'Wert', l9:'Serverstatus', sv0:'Spielserver', sv1:'Anmeldung (Discord)', sv2:'Launcher & Updates', ok:'Betriebsbereit', l10:'Noch keine gemessene Verfügbarkeitshistorie.',
-  k4:'Neuigkeiten', n_0:'News', k5:'AREX Coins', c0:'Coins aufladen', c1:'Mit AREX Coins kaufst du Outfits, Waffen-Skins, Emotes und den Battle Pass. Die gleichen Pakete findest du auch im Spiel unter Item-Shop › AREX Coins.', tr0:'Sichere Zahlung mit PayPal', tr1:'Sofort im Konto', tr2:'Support über Discord',
+  k4:'Neuigkeiten', n_0:'News', k5:'AREX Coins', c0:'Coins aufladen', c1:'Mit AREX Coins kaufst du Outfits, Waffen-Skins, Emotes und den Battle Pass. Die gleichen Pakete findest du auch im Spiel unter Item-Shop › AREX Coins.', tr0:'Zahlungen derzeit gesperrt', tr1:'Shop-Freigabe steht aus', tr2:'Support über Discord',
   k6:'Hilfe & Start', q0:'In drei Schritten spielen', hw0:'Setup herunterladen', hw0p:'Lade das AREX Setup und installiere den Launcher.', hw1:'Anmelden', hw1p:'Verbinde dein Discord-Konto im Launcher. Ein Discord-Konto ist zum Spielen erforderlich.', hw2:'Installieren & spielen', hw2p:'Ein Klick im Launcher installiert AREX – danach geht es direkt los.', cta:'Bereit für AREX?', credit:'Charakter-Grundkörper: „Rigged Base Mesh“ von Eliber, CC BY 3.0',
   ch:'Kasse', cs0:'1 · Paket', cs1:'2 · Konto', cs2:'3 · Bezahlen', next:'Weiter', back:'Zurück', fn:'Spielername', fe:'E-Mail für die Quittung', agb:'Ich akzeptiere die Nutzungsbedingungen und stimme zu, dass die Coins sofort gutgeschrieben werden.', paywith:'Bezahlen mit', payerr:'Die Zahlung ist noch nicht eingerichtet. Bitte versuche es später erneut.', secure:'Zahlungsabwicklung über PayPal',
   soon:'Der Launcher-Download ist bald verfügbar – tritt unserem Discord bei, um nichts zu verpassen.', coins:'Coins', bonus:'Bonus', popular:'BELIEBT', best:'BESTER WERT', buy:'Kaufen', pack:'Paket', total:'Gesamt', name:'Spielername', mail:'E-Mail', errName:'Bitte gib deinen Spielernamen ein (mind. 2 Zeichen).', errMail:'Bitte gib eine gültige E-Mail-Adresse ein.', errAgb:'Bitte akzeptiere die Nutzungsbedingungen.', incl:'inkl. MwSt.',
   tick:['Free for All', 'Arena', 'Redwood Depot', '10 Spieler', 'Waffen-Skins', 'Emotes mit Musik', 'Battle Pass', 'Kostenlos spielen'] },
- en: { loading:'Connecting …', offline:'Offline', unavailable:'Unavailable', reachable:'Reachable', unknown:'Not checked', noHistory:'No measurements yet', noEntries:'No leaderboard entries yet', noData:'Live data unavailable', updated:'Last updated', n0:'Home', n1:'Game', n3:'Live', n4:'News', n5:'Coins', n6:'FAQ', online:'Servers online', players:'players', discord:'Join Discord', k0:'First-person shooter · Now live', h0:'Ten players. One map. No second chances. Precise gunplay, fast respawns and one winner – in Free for All and the Arena.', dl:'Download launcher', st0:'Players online', st1:'Servers', st1v:'Online', st2:'Launcher', st3:'Modes', scroll:'Use the tabs',
+ en: { loading:'Connecting …', offline:'Offline', unavailable:'Unavailable', reachable:'Reachable', unknown:'Not checked', noHistory:'No measurements yet', noEntries:'No leaderboard entries yet', noData:'Live data unavailable', updated:'Last updated', n0:'Home', n1:'Game', n3:'Live', n4:'News', n5:'Coins', n6:'FAQ', online:'Servers online', players:'players', discord:'Join Discord', k0:'Redwood Depot · Season 1', h0:'Face other players at Redwood Depot. Play Free for All or compete for your rank in the Arena.', dl:'Download launcher', st0:'Players online', st1:'Servers', st1v:'Online', st2:'Launcher', st3:'Modes', scroll:'Use the tabs',
   k1:'The game', g0:'Redwood Depot', g1:'An industrial yard full of warehouses, containers and tight alleys – fenced in all around, built for fast fights at short and mid range.', ranked:'RANKED', m0:'Everyone against everyone. First to 30 eliminations wins.', m1:'Earn hype points for eliminations, headshots and streaks – and climb the divisions.', f0:'players per match', f1:'weapons: carbine, pistol, knife', f2:'emotes with their own music',
   
   k3:'Live tracker', l0:'Happening now', l1:'Players online', demo:'Loading live data.', l2:'Today’s peak', l3:'concurrent players', l4:'Matches today', l5:'Free for All & Arena', l6:'Matchmaking', l7:'Not measured yet', l8:'Leaderboard', t0:'Kills', t1:'Wins', t2:'Hype', t3:'Player', t4:'Score', l9:'Server status', sv0:'Game servers', sv1:'Sign-in (Discord)', sv2:'Launcher & updates', ok:'Operational', l10:'No measured uptime history yet.',
-  k4:'Latest', n_0:'News', k5:'AREX Coins', c0:'Top up coins', c1:'Spend AREX Coins on outfits, weapon skins, emotes and the Battle Pass. You’ll find the same packs in-game under Item Shop › AREX Coins.', tr0:'Secure payment with PayPal', tr1:'Instantly in your account', tr2:'Support on Discord',
+  k4:'Latest', n_0:'News', k5:'AREX Coins', c0:'Top up coins', c1:'Spend AREX Coins on outfits, weapon skins, emotes and the Battle Pass. You’ll find the same packs in-game under Item Shop › AREX Coins.', tr0:'Payments currently unavailable', tr1:'Shop release pending', tr2:'Support on Discord',
   k6:'Help & start', q0:'Play in three steps', hw0:'Download the setup', hw0p:'Get the AREX setup and install the launcher.', hw1:'Sign in', hw1p:'Connect your Discord account in the launcher. A Discord account is required to play.', hw2:'Install & play', hw2p:'One click in the launcher installs AREX – then you’re in.', cta:'Ready for AREX?', credit:'Character base mesh: “Rigged Base Mesh” by Eliber, CC BY 3.0',
   ch:'Checkout', cs0:'1 · Pack', cs1:'2 · Account', cs2:'3 · Payment', next:'Next', back:'Back', fn:'Player name', fe:'Email for your receipt', agb:'I accept the terms of use and agree that the coins are credited immediately.', paywith:'Pay with', payerr:'Payment has not been set up yet. Please try again later.', secure:'Payment processed by PayPal',
   soon:'The launcher download is coming soon – join our Discord so you don’t miss it.', coins:'Coins', bonus:'Bonus', popular:'POPULAR', best:'BEST VALUE', buy:'Buy', pack:'Pack', total:'Total', name:'Player name', mail:'Email', errName:'Please enter your player name (at least 2 characters).', errMail:'Please enter a valid email address.', errAgb:'Please accept the terms of use.', incl:'incl. VAT',
@@ -665,24 +745,57 @@ function renderFeed() { const top = $('#cmTop'), list = $('#cmList'); if (!top) 
   top.innerHTML = CM.top.length ? CM.top.map((c, i) => card(c, i, true)).join('') : `<div class="cmempty" style="grid-column:1/-1">${esc(t('empty'))}</div>`;
   list.innerHTML = CM.more.map((c, i) => card(c, i, false)).join(''); $('.cmsub').style.display = CM.more.length ? '' : 'none';
   $$('[data-del]').forEach(b => b.onclick = async () => { try { await api('/api/site/comments/' + encodeURIComponent(b.dataset.del), { method: 'DELETE' }); loadComm(); } catch (e) { } }); }
-function renderForm() { const lock = $('#cmLock'), who = $('#cmWho'), ta = $('#cmText'); if (!lock) return; lock.classList.toggle('off', !!SES); ta.placeholder = t(KIND === 'idea' ? 'phId' : 'phFb');
-  who.innerHTML = SES ? `${avHTML((SES.player || {}).avatar, (SES.player || {}).name)}<span>${esc(t('as'))} <b style="color:#fff">${esc((SES.player || {}).name || '')}</b></span>` : '';
-  $('#cmStars').classList.toggle('off', KIND !== 'feedback'); $('#cmSeg').classList.toggle('r', KIND === 'idea'); $$('#cmSeg button').forEach(b => b.classList.toggle('on', b.dataset.k === KIND));
-  $$('#cmPick button').forEach(b => b.classList.toggle('on', +b.dataset.n <= STARS)); }
+function renderForm() {}
 async function loadComm() { try { CM = await api('/api/site/comments'); } catch (e) { CM = null; } renderRate(); renderFeed(); renderForm(); }
-$$('#cmSeg button').forEach(b => b.onclick = () => { KIND = b.dataset.k; renderForm(); });
-$$('#cmPick button').forEach(b => { b.onclick = () => { STARS = +b.dataset.n; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); renderForm(); };
-  b.onmouseenter = () => $$('#cmPick button').forEach(x => x.classList.toggle('hv', +x.dataset.n <= +b.dataset.n)); b.onmouseleave = () => $$('#cmPick button').forEach(x => x.classList.remove('hv')); });
-$('#cmText').oninput = () => { $('#cmCnt').textContent = $('#cmText').value.length + ' / 600'; };
-$('#cmSend').onclick = async () => { const h = $('#cmHint'), txt = $('#cmText').value.trim(); h.textContent = '';
-  if (KIND === 'feedback' && !STARS) { h.textContent = t('needStars'); return; } if (txt.length < 10) { h.textContent = t('tooShort'); return; }
-  const b = $('#cmSend'); b.disabled = true; try { await api('/api/site/comments', { method: 'POST', body: { kind: KIND, text: txt, stars: STARS } }); $('#cmText').value = ''; $('#cmCnt').textContent = '0 / 600'; STARS = 0; h.textContent = t('sent'); await loadComm(); } catch (e) { h.textContent = e.message; } b.disabled = false; };
 $$('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(() => { renderAcct(); renderRate(); renderFeed(); renderForm(); }, 0)));
 renderAcct(); renderForm();
 if (location.hash === '#comm') setTimeout(loadComm, 400);
 // Spielbilder folgen leicht der Maus
 { const sh = $('#shots'); if (sh) { let raf = 0, mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; if (!raf) raf = requestAnimationFrame(() => { raf = 0; sh.style.setProperty('--mx', mx.toFixed(3)); sh.style.setProperty('--my', my.toFixed(3)); }); }, { passive: true }); } }
 
-}
-</script>
-</body></html>
+
+
+(() => {
+ let cart=[],pending=false,previousFocus;
+ const side=document.getElementById('cart11'),review=document.getElementById('review11');
+ const money=cents=>(cents/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+ const packs=[{coins:1000,price:499},{coins:3100,price:1299},{coins:5800,price:1999},{coins:17000,price:4999}];
+ const toggle=document.createElement('button');toggle.className='cart-toggle';toggle.type='button';toggle.setAttribute('aria-label','Warenkorb öffnen');document.querySelector('header').appendChild(toggle);
+ function paint(){
+  toggle.textContent='🛒 '+cart.reduce((sum,item)=>sum+item.quantity,0);
+  const items=document.getElementById('cart11-items');items.replaceChildren();
+  if(!cart.length)items.textContent='Dein Warenkorb ist leer.';
+  for(const item of cart){
+   const pack=packs[item.pack],row=document.createElement('div');row.className='cart-row';
+   const label=document.createElement('div'),title=document.createElement('b'),price=document.createElement('small');title.textContent=pack.coins.toLocaleString('de-DE')+' AREX Coins';price.textContent=money(pack.price);
+   label.append(title,price);const input=document.createElement('input');input.type='number';input.min='0';input.max='10';input.value=item.quantity;input.setAttribute('aria-label','Anzahl für '+pack.coins+' Coins');
+   input.onchange=()=>{const n=Number(input.value);if(!Number.isInteger(n)||n<0||n>10){input.value=item.quantity;return}cart=cart.filter(entry=>entry.pack!==item.pack);if(n)cart.push({pack:item.pack,quantity:n});paint()};
+   row.append(label,input);items.appendChild(row);
+  }
+  document.getElementById('cart11-total').textContent=money(cart.reduce((sum,item)=>sum+packs[item.pack].price*item.quantity,0));
+  document.getElementById('cart11-review').disabled=!cart.length;
+ }
+ openCo=index=>{if(!Number.isInteger(index)||!packs[index])return;const item=cart.find(item=>item.pack===index);if(item)item.quantity=Math.min(10,item.quantity+1);else cart.push({pack:index,quantity:1});paint();side.hidden=false;side.querySelector('.close-cart').focus()};
+ toggle.onclick=()=>{side.hidden=!side.hidden;if(!side.hidden)side.querySelector('.close-cart').focus()};
+ side.querySelector('.close-cart').onclick=()=>{side.hidden=true;toggle.focus()};
+ document.getElementById('cart11-review').onclick=()=>{if(!cart.length)return;previousFocus=document.activeElement;side.hidden=true;review.hidden=false;document.getElementById('review11-summary').replaceChildren();document.getElementById('review11-status').textContent='';document.getElementById('review11-name').focus()};
+ function closeReview(){review.hidden=true;previousFocus?.focus()}
+ document.getElementById('review11-back').onclick=closeReview;
+ addEventListener('keydown',e=>{if(e.key==='Escape'){if(!review.hidden){closeReview();e.stopImmediatePropagation()}else if(!side.hidden){side.hidden=true;toggle.focus();e.stopImmediatePropagation()}}},true);
+ document.getElementById('review11-form').onsubmit=async e=>{
+  e.preventDefault();if(pending)return;
+  const status=document.getElementById('review11-status'),summary=document.getElementById('review11-summary'),button=document.getElementById('review11-check');summary.replaceChildren();
+  pending=true;button.disabled=true;status.textContent='Konto wird geprüft …';
+  try{
+   const response=await fetch(API_BASE+'/api/shop/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({player:document.getElementById('review11-name').value.trim(),items:cart.map(item=>({...item}))}),signal:AbortSignal.timeout(10000)});
+   const data=await response.json();if(!response.ok)throw Error(data.error||'Die Konto-Prüfung ist nicht erreichbar.');
+   const name=document.createElement('h3');name.textContent=data.player;summary.appendChild(name);
+   for(const item of data.items){const line=document.createElement('p');line.textContent=item.quantity+' × '+item.coins.toLocaleString('de-DE')+' Coins · '+money(item.price*item.quantity);summary.appendChild(line)}
+   const total=document.createElement('strong');total.textContent='Gesamt '+money(data.price);summary.appendChild(total);status.textContent='Konto gefunden. Die Zahlung bleibt bis zur Shop-Freigabe gesperrt.';
+  }catch(error){status.textContent=error.message}
+  finally{pending=false;button.disabled=false}
+ };
+ paint();
+})();
+
+}</script></body></html>
