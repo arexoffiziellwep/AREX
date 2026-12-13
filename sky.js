@@ -16,14 +16,24 @@
     try{sessionStorage.setItem('arex-pause-motion',paused?'1':'0')}catch{}
     applyMotion();
   });
-  // Composite small sprites at the display's refresh rate. No per-frame JS or full-screen canvas.
+  // Paint stars once. Small independent tiles replace per-star animations.
   const fragment=document.createDocumentFragment(),rand=(low,high)=>low+Math.random()*(high-low);
-  for(let i=0;i<135;i++){
-    const dot=document.createElement('i');
-    dot.className=i%6===0?'mist':'star';
-    const d=i%6===0?rand(9,18):rand(4,8);
-    dot.style.cssText='left:'+rand(0,100)+'%;top:'+rand(0,110)+'%;width:'+d+'px;height:'+d+'px;--dx:'+rand(-34,34)+'px;animation-duration:'+rand(7,19)+'s;animation-delay:-'+rand(0,25)+'s';
-    fragment.append(dot);
+  for(let layer=0;layer<20;layer++){
+    const plane=document.createElement('canvas');
+    plane.width=240;plane.height=196;
+    plane.style.cssText='left:'+((layer%5)*20+10)+'%;top:'+(Math.floor(layer/5)*25+12.5)+'%;animation-duration:'+rand(6,14)+'s;animation-delay:-'+rand(0,12)+'s;--dx:'+rand(-50,50)+'px';
+    const ctx=plane.getContext('2d');
+    for(let i=0;i<7;i++){
+      const x=rand(10,230),y=rand(10,186),soft=i%7===0;
+      const r=soft?rand(4,9):rand(1.4,3.8);
+      const gradient=ctx.createRadialGradient(x,y,0,x,y,r);
+      gradient.addColorStop(0,soft?'#e1f3ff88':'#ffffff');
+      gradient.addColorStop(.33,soft?'#bedfff38':'#dcf2ff99');
+      gradient.addColorStop(1,'#c7e9ff00');
+      ctx.fillStyle=gradient;
+      ctx.fillRect(x-r,y-r,r*2,r*2);
+    }
+    fragment.append(plane);
   }
   for(let i=0;i<4;i++){
     const streak=document.createElement('b');
@@ -34,17 +44,6 @@
   }
   sky.replaceChildren(fragment);
   function sync(){sky.classList.toggle('inactive',document.hidden||paused)}
-  let scheduled=false,x=0,y=0;
-  addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'||paused||document.hidden)return;
-    x=e.clientX;y=e.clientY;
-    if(scheduled)return;
-    scheduled=true;
-    requestAnimationFrame(()=>{
-      scheduled=false;
-      sky.style.transform='translate3d('+(0.5-x/innerWidth)*20+'px,'+(0.5-y/innerHeight)*20+'px,0)';
-    });
-  },{passive:true});
   document.addEventListener('visibilitychange',sync);
   applyMotion();
 })();

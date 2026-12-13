@@ -89,7 +89,7 @@ dialog{background:linear-gradient(145deg,#10213a,#060e1b 77%);color:white;border
 .hero>.wrap,.steps,.sub,footer.wrap{position:relative;z-index:2}
 .hero:after{z-index:0;pointer-events:none}
 .hero{overflow:clip}
-.hero:before{content:"";position:absolute;inset:-8%;pointer-events:none;background:radial-gradient(ellipse at 68% 32%,#5dddff26,transparent 38%),radial-gradient(ellipse at 18% 72%,#186fff29,transparent 42%);animation:aurora 10s ease-in-out infinite alternate}
+.hero:before{content:"";position:absolute;inset:-8%;pointer-events:none;background:radial-gradient(ellipse at 68% 32%,#5dddff26,transparent 38%),radial-gradient(ellipse at 18% 72%,#186fff29,transparent 42%);opacity:.76}
 @keyframes aurora{from{transform:translate(-3%,2%);opacity:.4}to{transform:translate(5%,-3%);opacity:1}}
 @keyframes lift{from{translate:0 16px;opacity:.48}to{translate:0 0;opacity:1}}
 @keyframes track{from{transform:scaleX(.15);opacity:.35}to{transform:scaleX(1);opacity:1}}
@@ -151,15 +151,19 @@ html.still #motion:before{height:0;width:0;border:5px solid transparent;border-l
 main section{scroll-margin-top:calc(var(--h) + 1px)}
 .copy p,.platform,.kicker{text-shadow:0 1px 5px #031126,0 0 9px #031126}
 
-.cosmos{--period:1;contain:strict;overflow:hidden;inset:-12px;width:auto;height:auto;transition:transform .65s ease-out}
-.cosmos i,.cosmos b{display:block;position:absolute;pointer-events:none}
-.cosmos i{background:radial-gradient(circle,#fff 15%,#d7efff68 40%,transparent 70%);animation:drift linear infinite}
-.cosmos .mist{background:radial-gradient(circle,#eefaff9e,#c7e9ff30 35%,transparent 70%)}
+.cosmos{--period:1;contain:strict;overflow:hidden;inset:-12px;width:auto;height:auto;transition:none}
+ .cosmos b{display:block;position:absolute;pointer-events:none}
+
+
 @keyframes drift{0%{transform:translate3d(0,0,0);opacity:0}18%,68%{opacity:.94}43%,87%{opacity:.26}100%{transform:translate3d(var(--dx),-100px,0);opacity:0}}
 .cosmos .meteor{left:-160px;height:2px;transform-origin:right center;background:linear-gradient(90deg,transparent,#a4d5ff60 75%,white);animation:glide linear infinite}
 .meteor:after{content:"";position:absolute;right:-1px;top:-1px;width:4px;height:4px;border-radius:100%;background:white;box-shadow:0 0 7px 2px #a5daff}
 @keyframes glide{from{transform:translate3d(0,0,0) rotate(17deg)}to{transform:translate3d(calc(100vw + 360px),calc(30.57vw + 110px),0) rotate(17deg)}}
 .cosmos.inactive>*{animation-play-state:paused}
 @media(min-width:1900px){.cosmos{--period:1.42}}
-@media(max-width:940px){.cosmos{--period:.73}.cosmos i:nth-child(n+81),.cosmos b:last-child{display:none}}
-@media(max-width:540px){.cosmos{--period:.59}.cosmos i:nth-child(n+47),.cosmos b:nth-last-child(2){display:none}}
+@media(max-width:940px){.cosmos{--period:.73}.cosmos b:last-child{display:none}}
+@media(max-width:540px){.cosmos{--period:.59}.cosmos b:nth-last-child(2){display:none}}
+
+.cosmos canvas{position:absolute;margin:-98px 0 0 -120px;animation:starwind ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes starwind{from{transform:translate3d(0,64px,0);opacity:.5}to{transform:translate3d(var(--dx),-72px,0);opacity:1}}
+@media(max-width:900px){.cosmos canvas:nth-of-type(even){display:none}}
