@@ -18,13 +18,15 @@
   });
   // Paint stars once. Small independent tiles replace per-star animations.
   const fragment=document.createDocumentFragment(),rand=(low,high)=>low+Math.random()*(high-low);
-  for(let layer=0;layer<20;layer++){
+  // Twelve composited tiles (was twenty): the same sky for about half the GPU blending work.
+  const tiles=matchMedia('(max-width:940px)').matches?8:12,cols=4;
+  for(let layer=0;layer<tiles;layer++){
     const plane=document.createElement('canvas');
     plane.width=240;plane.height=196;
-    plane.style.cssText='left:'+((layer%5)*20+10)+'%;top:'+(Math.floor(layer/5)*25+12.5)+'%;animation-duration:'+rand(6,14)+'s;animation-delay:-'+rand(0,12)+'s;--dx:'+rand(-50,50)+'px';
+    plane.style.cssText='left:'+((layer%cols)*25+12.5-6)+'%;top:'+(Math.floor(layer/cols)*(100/Math.ceil(tiles/cols))+8)+'%;animation-duration:'+rand(6,14)+'s;animation-delay:-'+rand(0,12)+'s;--dx:'+rand(-50,50)+'px';
     const ctx=plane.getContext('2d');
-    for(let i=0;i<7;i++){
-      const x=rand(10,230),y=rand(10,186),soft=i%7===0;
+    for(let i=0;i<10;i++){
+      const x=rand(10,230),y=rand(10,186),soft=i%9===0;
       const r=soft?rand(4,9):rand(1.4,3.8);
       const gradient=ctx.createRadialGradient(x,y,0,x,y,r);
       gradient.addColorStop(0,soft?'#e1f3ff88':'#ffffff');
