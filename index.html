@@ -8,8 +8,10 @@
 <link rel="preload" href="fonts/barlow-condensed-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/skyline.webp" as="image">
 <link rel="stylesheet" href="arena.css?v=stars3">
+<link rel="stylesheet" href="home.css?v=s1">
 <script src="sky.js?v=stars3" defer></script>
-<script src="arena.js?v=stars1" defer></script></head>
+<script src="arena.js?v=stars1" defer></script>
+<script src="home.js?v=s1" defer></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
@@ -19,6 +21,7 @@
 <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
 <symbol id="key" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
 <symbol id="gamepad" viewBox="0 0 24 24"><path d="M8 6h8c3 0 4 1 5 7l1 5c0 3-3 3-5 0l-2-2H9l-2 2c-2 3-5 3-5 0l1-5q1-7 5-7zM6 11h4m-2-2v4m7-1h.1m2-2h.1"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></symbol>
 <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 1 1 16 0"/></symbol>
 </defs></svg>
 <div class="cosmos" aria-hidden="true"></div>
@@ -31,13 +34,37 @@
 </div></header>
 <main>
 <section id="home">
-<div class="hero"><div class="wrap"><div class="copy">
-<div class="kicker"><i></i> Online arena shooter</div>
+<div class="hero"><div class="hero-art" aria-hidden="true"></div><div class="wrap"><div class="copy">
+<div class="kicker"><i></i> Season 1 · Online arena shooter</div>
 <h1>AREX</h1>
 <p>Ten players. One arena. Race to 30 eliminations in Free for All or climb the ranks in Arena.</p>
-<a class="action primary" href="https://github.com/arexoffiziellwep/AREX/releases/download/arex-launcher-1.1.6/AREX-Setup.exe"><svg><use href="#download"/></svg>Download launcher</a>
+<div class="live" id="live" role="status"><i></i><b id="liveText">Checking servers…</b><em id="liveCount"></em></div>
+<div class="hero-cta"><a class="action primary" href="https://github.com/arexoffiziellwep/AREX/releases/download/arex-launcher-1.1.6/AREX-Setup.exe"><svg><use href="#download"/></svg>Download launcher</a><a class="ghost" href="#home" data-scroll="#operators"><svg><use href="#spark"/></svg>New operators</a></div>
 <div class="platform"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 3l8-1v7H1zm9-1 9-1v8h-9zM1 10h8v7l-8-1zm9 0h9v9l-9-1.6z"/></svg>Windows <span></span> Free to play <span></span> 5 GB</div>
+</div></div><a class="scrollcue" href="#home" data-scroll="#operators" aria-label="Scroll to operators"></a></div>
+<div class="ticker" aria-hidden="true"><div><span>Season 1</span><span>20 new operators</span><span>Solstice arsenal</span><span>Free for All</span><span>Arena</span><span>AREX Cups</span><span>Free to play</span><span>Season 1</span><span>20 new operators</span><span>Solstice arsenal</span><span>Free for All</span><span>Arena</span><span>AREX Cups</span><span>Free to play</span></div></div>
+<div class="wrap pulse" aria-label="Live numbers">
+<div class="stat rv" style="--i:0"><b id="stOnline">0</b><span>Playing now</span><small>Live from the AREX servers</small></div>
+<div class="stat rv" style="--i:1"><b id="stPeak">0</b><span>Peak today</span><small>Most players online at once</small></div>
+<div class="stat rv" style="--i:2"><b id="stMatches">0</b><span>Matches today</span><small>Confirmed by the server</small></div>
+<div class="stat rv" style="--i:3"><b id="stOps">0</b><span>New operators</span><small>Free for every player</small></div>
+</div>
+<div class="ops" id="operators"><div class="wrap">
+<header class="sec-head rv"><div class="kicker"><i></i>Season 1 roster <span class="avail" id="opsAvail" hidden></span></div><h2>Twenty new operators</h2><p id="opsLead">From heavy assault armor to neon couriers: every operator is unlocked for every player. Pick yours in the locker and take it into the match.</p></header>
+<div class="ops-stage">
+<div class="ops-feature rv"><div class="ops-word" id="opWord" aria-hidden="true"></div><div class="ops-figure"></div>
+<div class="ops-info"><div><span class="rar" id="opRar"></span><h3 id="opName"></h3><p id="opDesc"></p></div><div class="ops-nav"><button class="prev" aria-label="Previous operator"><svg><use href="#arrow"/></svg></button><button class="next" aria-label="Next operator"><svg><use href="#arrow"/></svg></button></div></div></div>
+<div><div class="ops-grid" id="opsGrid" role="group" aria-label="Operators"></div><p class="ops-note"><svg><use href="#spark"/></svg><span id="opsNote">Included for free with AREX 1.1 · the Recruits stay in your locker too.</span></p></div>
 </div></div></div>
+<div class="wrap modes"><header class="sec-head rv"><div class="kicker"><i></i>Game modes</div><h2>Pick your fight</h2></header>
+<div class="mode-grid">
+<article class="mode rv" style="--i:0"><img src="img/depot.jpg" alt="" loading="lazy" decoding="async"><span class="tag">Redwood Depot</span><h3>Free for All</h3><p>Ten players, one industrial depot. First to 30 eliminations takes the round.</p><ul><li>10 players</li><li>First to 30</li><li>Instant respawn</li></ul></article>
+<article class="mode rv" style="--i:1"><img src="img/map3.jpg" alt="" loading="lazy" decoding="async"><span class="tag">Ranked</span><h3>Arena</h3><p>Earn hype with every elimination and climb through the divisions.</p><ul><li>Divisions</li><li>Hype points</li></ul></article>
+<article class="mode rv" style="--i:2"><img src="img/map1.jpg" alt="" loading="lazy" decoding="async"><span class="tag">Events</span><h3>AREX Cups</h3><p>Scheduled tournaments with live rankings and a 24-hour results board.</p><ul><li>Tournaments</li><li>Leaderboards</li></ul></article>
+</div></div>
+<div class="wrap arsenal"><header class="sec-head rv"><div class="kicker"><i></i>Solstice collection</div><h2>The arsenal</h2><p>Fourteen weapons with their own handling: a 4× scoped Meridian, fast SMGs, heavy pistols and five blades.</p></header>
+<div class="tabs rv" role="tablist"><button role="tab" data-kind="primary">Primary</button><button role="tab" data-kind="pistol">Pistols</button><button role="tab" data-kind="melee">Melee</button></div>
+<div class="guns" id="guns"></div></div>
 <div class="wrap steps"><div class="section-title"><h2>Get in the game</h2><i></i></div>
 <div class="cards">
 <article><div class="step"><svg><use href="#download"/></svg><b>01</b></div><h3>Get the launcher</h3><p>Download AREX Setup for Windows and follow the installation steps.</p></article>
@@ -48,7 +75,11 @@
 <details><summary>Is AREX safe?</summary><p>Download only from this site’s official GitHub release. Check the file against the published <a href="https://github.com/arexoffiziellwep/AREX/releases/latest/download/SHA256SUMS.txt">SHA-256 checksums</a>. A match confirms file integrity, not safety. Keep Windows security enabled and ask support if a warning appears.</p></details>
 <details><summary>Where can I get help?</summary><p>Open a support ticket in the <a href="https://discord.gg/WsYhH93YfW" rel="noopener" target="_blank">AREX Discord</a>. Include the error message and launcher version. Never share passwords or tokens.</p></details>
 <details><summary>How much does AREX cost?</summary><p>AREX is free to download and play. You don’t need coins to join a match. The store is currently closed for purchases.</p></details>
-</div></section>
+</div>
+<div class="final"><div class="wrap rv"><div class="kicker" style="justify-content:center"><i></i>Free on Windows<i></i></div><h2>Drop in tonight</h2><p>Install the AREX launcher, connect Discord and you are one click away from your first match.</p>
+<a class="action primary" href="https://github.com/arexoffiziellwep/AREX/releases/download/arex-launcher-1.1.6/AREX-Setup.exe"><svg><use href="#download"/></svg>Download launcher</a>
+<div class="specs"><span><b>OS</b> Windows 10/11 64-bit</span><span><b>Storage</b> 5 GB</span><span><b>Account</b> Discord</span><span><b>Price</b> Free to play</span></div></div></div>
+</section>
 <section id="news" hidden class="wrap sub"><div class="kicker"><i></i>From the team</div><h1>News</h1><div id="posts" class="list" aria-live="polite"></div></section>
 <section id="leaderboard" hidden class="wrap sub"><div class="kicker"><i></i>Player rankings</div><h1>Leaderboard</h1><div id="filters" class="filters"></div><div id="rank" aria-live="polite"></div></section>
 <section id="coins" hidden class="wrap sub"><div class="kicker"><i></i>Store preview</div><h1>AREX Coins</h1><p class="notice"><svg><use href="#key"/></svg>Purchases will only be possible after business registration and store approval. Payments and paid orders are currently disabled.</p><div id="packs"></div></section>
