@@ -29,9 +29,9 @@
       const x=rand(10,230),y=rand(10,186),soft=i%9===0;
       const r=soft?rand(4,9):rand(1.4,3.8);
       const gradient=ctx.createRadialGradient(x,y,0,x,y,r);
-      gradient.addColorStop(0,soft?'#e1f3ff88':'#ffffff');
-      gradient.addColorStop(.33,soft?'#bedfff38':'#dcf2ff99');
-      gradient.addColorStop(1,'#c7e9ff00');
+      gradient.addColorStop(0,soft?'#ffffff88':'#ffffff');
+      gradient.addColorStop(.33,soft?'#ffffff38':'#ffffff99');
+      gradient.addColorStop(1,'#ffffff00');
       ctx.fillStyle=gradient;
       ctx.fillRect(x-r,y-r,r*2,r*2);
     }
