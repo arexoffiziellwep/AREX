@@ -117,3 +117,5 @@
 @media(max-width:670px){.feat-grid{grid-template-columns:1fr}.feat.big{grid-column:auto;padding:28px}.feat{min-height:0}.gallery .wrap{display:block}.gal-nav{display:none}.strip figure{flex-basis:86vw}.strip figcaption b{font-size:26px}}
 
 @media(min-width:1051px){.mode-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.mode-grid .mode{grid-column:span 2}.mode-grid .mode:nth-child(n+4){grid-column:span 3}}
+#home .hero{background-image:linear-gradient(90deg,rgba(6,8,11,.94),rgba(7,10,14,.62) 43%,rgba(9,12,16,.14) 83%),url(img/haven-vista.jpg);background-position:50% 46%;background-size:cover;background-blend-mode:normal,luminosity}
+@media(max-width:670px){#home .hero{background-position:60% 45%}}
