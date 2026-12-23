@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AREX | Launcher Download</title>
+<meta name="description" content="The official AREX Launcher for Windows. Your download starts as soon as you open this page.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="AREX Launcher">
+<meta property="og:description" content="Official download for Windows. Starts instantly.">
+<meta property="og:image" content="https://arexoffiziellwep.github.io/AREX/img/arex.jpg">
+<link rel="icon" href="../img/arex-zeichen.png">
+<link rel="preload" href="../fonts/barlow-900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Marke;src:url(../fonts/barlow-900.woff2) format('woff2');font-weight:900;font-display:block}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.nur-vorleser{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+noscript a{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font:600 20px/1.4 system-ui,sans-serif}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<p class="nur-vorleser" role="status" id="s">Your AREX Launcher download is starting.</p>
+<noscript><meta http-equiv="refresh" content="0;url=https://github.com/arexoffiziellwep/AREX/releases/latest/download/AREX-Setup.exe"><a href="https://github.com/arexoffiziellwep/AREX/releases/latest/download/AREX-Setup.exe">AREX-Setup.exe</a></noscript>
+<script>
+'use strict';
+(()=>{
+ const DATEI='https://github.com/arexoffiziellwep/AREX/releases/latest/download/AREX-Setup.exe',ua=navigator.userAgent,handy=/Android|iPhone|iPad|iPod/i.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1),ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // Download: startet beim Öffnen einmal. Neuladen oder Zurück im selben Tab lädt nicht ungefragt ein zweites Mal, ein Klick irgendwo schon.
+ let zuletzt=0;const laden=()=>{const t=Date.now();if(t-zuletzt<4000)return;zuletzt=t;const a=document.createElement('a');a.href=DATEI;a.download='AREX-Setup.exe';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();try{sessionStorage.setItem('arex-dl','1')}catch{}};
+ let schon=false;try{const n=performance.getEntriesByType('navigation')[0];schon=!!sessionStorage.getItem('arex-dl')&&n?.type==='back_forward'}catch{}
+ if(handy)document.getElementById('s').textContent='AREX runs on Windows PCs. Open this page on your PC.';
+ else{if(!schon)setTimeout(laden,350);addEventListener('pointerdown',laden);addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')laden()})}
+
+ const c=document.getElementById('c'),x=c.getContext('2d',{alpha:false});let W=0,H=0,D=1,P=[],Z=[],t0=0,gross=0,mx=-1e4,my=-1e4,letzte=0,mittel=16;
+ const T=6.2831853,zu=Math.random,punkt=document.createElement('canvas');punkt.width=punkt.height=64;{const g=punkt.getContext('2d'),v=g.createRadialGradient(32,32,0,32,32,32);v.addColorStop(0,'#fff');v.addColorStop(.22,'rgba(255,255,255,.92)');v.addColorStop(.42,'rgba(255,255,255,.26)');v.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=v;g.fillRect(0,0,64,64)}
+ // Zielpunkte aus dem Schriftzug: Die Partikel finden sich zum Namen und lösen sich wieder
+ function ziele(){
+  const o=document.createElement('canvas'),w=o.width=Math.min(1500,W),h=o.height=Math.min(700,H),g=o.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+  let s=Math.min(w*.40,h*.62);g.font=`italic 900 ${s}px Marke,"Arial Narrow",sans-serif`;const b=g.measureText('AREX').width;s*=Math.min(1,w*.84/b);g.font=`italic 900 ${s}px Marke,"Arial Narrow",sans-serif`;g.fillText('AREX',w/2,h/2);
+  const d=g.getImageData(0,0,w,h).data,an=(u,y)=>u>=0&&y>=0&&u<w&&y<h&&d[(y*w+u)*4+3]>120,rand=[],innen=[];for(let y=0;y<h;y++)for(let u=0;u<w;u++)if(an(u,y))(an(u-2,y)&&an(u+2,y)&&an(u,y-2)&&an(u,y+2)?innen:rand).push([(W-w)/2+u,(H-h)/2+y]);
+  // Zwei Drittel sitzen gleichmäßig auf der Kante, damit der Name scharf steht, der Rest füllt ihn
+  gross=s;return n=>{const l=[],e=n*.66|0;for(let i=0;i<e;i++)l.push(rand[i*rand.length/e|0]);while(l.length<n&&innen.length)l.push(innen[zu()*innen.length|0]);for(let i=l.length;i>1;){const j=zu()*i--|0;[l[i],l[j]]=[l[j],l[i]]}return l}}
+ function neu(){
+  D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);Z=ziele();const n=Math.min(4600,Math.max(1500,W*H/320|0)),k=n*.74|0,L=Z(k);
+  while(P.length<n){const t=zu();P.push({x:zu()*W,y:zu()*H,vx:0,vy:0,t:.25+t*t*.75,p:zu()*T,f:.4+zu()*1.1,z:null})}P.length=n;P.forEach((p,i)=>{p.z=i<k?L[i]||null:null;if(p.x>W)p.x=zu()*W;if(p.y>H)p.y=zu()*H});for(let i=P.length;i>1;){const j=zu()*i--|0;[P[i],P[j]]=[P[j],P[i]]}}
+ const weich=v=>v<0?0:v>1?1:v*v*(3-2*v);
+ function bild(t){
+  requestAnimationFrame(bild);if(document.hidden){letzte=t;return}if(!t0)t0=letzte=t;const dt=Math.min(.05,(t-letzte)/1e3);letzte=t;const s=(t-t0)/1e3,takt=s%15,zug=ruhig?1:weich((takt-.5)/2.2)*(1-weich((takt-10.5)/2.4));
+  mittel+=(dt*1e3-mittel)*.03;if(mittel>24&&P.length>1200&&s>2){P.length=P.length*.85|0;mittel=16}
+  x.globalCompositeOperation='source-over';x.fillStyle='#000';x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  const wx=Math.sin(s*.13)*9,wy=-7+Math.cos(s*.17)*4;
+  for(const p of P){
+   const a=p.p+s*.35,sx=Math.sin(p.y*.0042+a)*17+Math.cos(p.x*.0031-s*.22)*13+wx,sy=Math.cos(p.x*.0045+a)*15+Math.sin(p.y*.0036+s*.19)*11+wy;let ax=(sx*p.t-p.vx)*1.5,ay=(sy*p.t-p.vy)*1.5;
+   if(p.z&&zug>.001){const dx=p.z[0]+Math.sin(s*1.1+p.p)*.6-p.x,dy=p.z[1]+Math.cos(s*.9+p.p)*.6-p.y,k=zug*(10+p.f*10);ax=ax*(1-zug)+dx*k-p.vx*zug*6.4;ay=ay*(1-zug)+dy*k-p.vy*zug*6.4}
+   const rx=p.x-mx,ry=p.y-my,r=rx*rx+ry*ry;if(r<16900){const q=Math.sqrt(r)+.01,k=(1-q/130)*1500;ax+=rx/q*k;ay+=ry/q*k}
+   if(!ruhig||s<3){p.vx+=ax*dt;p.vy+=ay*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
+   if(!(p.z&&zug>.05)){if(p.x<-20)p.x=W+20;else if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;else if(p.y>H+20)p.y=-20}
+   const im=p.z?zug:0,g=(2.2+p.t*5.4)*(1-im)+im*(2.1+p.t*1.6),h=(.16+.62*p.t)*(.74+.26*Math.sin(s*p.f*2+p.p));x.globalAlpha=Math.min(1,h*(1-im)+im*(.86+.14*Math.sin(s*p.f+p.p)))*weich(s/1.1);x.drawImage(punkt,p.x-g,p.y-g,g*2,g*2)
+  }if(handy){x.globalAlpha=.8*weich((s-2)/1.5);x.fillStyle='#fff';x.textAlign='center';x.font='600 17px system-ui,sans-serif';x.fillText('Open this page on your Windows PC',W/2,H/2+gross*.62+20)}x.globalAlpha=1}
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});document.addEventListener('pointerleave',()=>{mx=my=-1e4});let w8;addEventListener('resize',()=>{clearTimeout(w8);w8=setTimeout(neu,120)});
+ Promise.race([document.fonts.load('italic 900 100px Marke'),new Promise(r=>setTimeout(r,900))]).finally(()=>{neu();requestAnimationFrame(bild)});
+})();
+</script>
+</body>
+</html>
